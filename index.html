@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radziwill Branch Map PoC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Historical Ownership PoC</p>
+          <h1>Radziwill branch control over time</h1>
+          <p class="hero-copy">
+            A point-based prototype for the Nesvizh-Kletsk-Olyka branch using
+            source-backed claims, confidence ratings, and a single-year
+            timeline.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p class="hero-stat-label">Dataset</p>
+          <p class="hero-stat" id="claim-count">0 claims</p>
+          <p class="hero-note">
+            Core seats, adjacent holdings, and low-confidence leads are all
+            shown with explicit source context.
+          </p>
+        </div>
+      </header>
+
+      <main class="app-grid">
+        <section class="panel controls-panel">
+          <div class="panel-header">
+            <h2>Controls</h2>
+            <p>Filter the current branch view.</p>
+          </div>
+
+          <label class="year-control" for="year">
+            <span>Selected year</span>
+            <strong id="year-value">1650</strong>
+          </label>
+          <label class="all-years-toggle">
+            <input type="checkbox" id="all-years" checked /> Show all years
+          </label>
+          <input id="year" type="range" min="1500" max="1939" step="1" value="1650" />
+
+          <fieldset class="filter-group" id="role-filters">
+            <legend>Place role</legend>
+            <label><input type="checkbox" value="core_seat" checked /> Core seats</label>
+            <label><input type="checkbox" value="adjacent_holding" checked /> Adjacent holdings</label>
+            <label><input type="checkbox" value="estate" checked /> Estates</label>
+            <label><input type="checkbox" value="estate_cluster" checked /> Estate clusters</label>
+            <label><input type="checkbox" value="branch_presence" checked /> Presence leads</label>
+            <label><input type="checkbox" value="expansion_place" checked /> Expansion places</label>
+            <label><input type="checkbox" value="pre_branch_context" checked /> Pre-branch context</label>
+            <label><input type="checkbox" value="magnate_seat" checked /> Magnate seats</label>
+            <label><input type="checkbox" value="regional_centre" checked /> Regional centres</label>
+            <label><input type="checkbox" value="castle_seat" checked /> Castle seats</label>
+            <label><input type="checkbox" value="historical_site" checked /> Historical sites</label>
+            <label><input type="checkbox" value="industrial_centre" checked /> Industrial centres</label>
+            <label><input type="checkbox" value="minor_settlement" checked /> Minor settlements</label>
+            <label><input type="checkbox" value="confiscated" checked /> Confiscated</label>
+            <label><input type="checkbox" value="battlefield" checked /> Battlefields</label>
+            <label><input type="checkbox" value="administrative_unit" checked /> Administrative units</label>
+            <label><input type="checkbox" value="religious_presence" checked /> Religious presence</label>
+          </fieldset>
+
+          <fieldset class="filter-group" id="confidence-filters">
+            <legend>Confidence</legend>
+            <label><input type="checkbox" value="high" checked /> High</label>
+            <label><input type="checkbox" value="medium" checked /> Medium</label>
+            <label><input type="checkbox" value="low" checked /> Low</label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Families</legend>
+            <div id="family-filter-options"></div>
+          </fieldset>
+
+          <div class="summary-grid">
+            <div>
+              <span>Visible places</span>
+              <strong id="visible-places">0</strong>
+            </div>
+            <div>
+              <span>Active claims</span>
+              <strong id="visible-claims">0</strong>
+            </div>
+          </div>
+
+          <div class="family-summary-box">
+            <p class="source-label">Family summary</p>
+            <div id="family-summary" class="family-summary-list"></div>
+          </div>
+        </section>
+
+        <section class="panel map-panel">
+          <div class="panel-header">
+            <h2>Branch map</h2>
+            <p>Markers use real coordinates on OpenStreetMap tiles.</p>
+          </div>
+
+          <div id="map" class="real-map" role="img" aria-label="Historical branch map"></div>
+
+          <div id="legend" class="legend"></div>
+        </section>
+
+        <section class="panel details-panel">
+          <div class="panel-header">
+            <h2 id="details-title">Select a place</h2>
+            <p id="details-subtitle">The current-year claim will appear here.</p>
+          </div>
+
+          <div id="details-empty" class="details-empty">
+            Choose a marker on the map or a row in the active claims table.
+          </div>
+
+          <div id="details-content" class="details-content hidden">
+            <div class="details-meta">
+              <span id="details-role"></span>
+              <span id="details-confidence"></span>
+            </div>
+
+            <dl class="details-list">
+              <div>
+                <dt>Period</dt>
+                <dd id="details-period"></dd>
+              </div>
+              <div>
+                <dt>Political control</dt>
+                <dd id="details-political"></dd>
+              </div>
+              <div>
+                <dt>Owner</dt>
+                <dd id="details-owner"></dd>
+              </div>
+              <div>
+                <dt>Individual</dt>
+                <dd id="details-individual"></dd>
+              </div>
+              <div>
+                <dt>Acquisition mode</dt>
+                <dd id="details-acquisition"></dd>
+              </div>
+            </dl>
+
+            <div class="source-box">
+              <p class="source-label">Source</p>
+              <a id="details-source" href="#" target="_blank" rel="noreferrer"></a>
+            </div>
+
+            <p id="details-notes" class="details-notes"></p>
+
+            <div class="timeline-box">
+              <p class="source-label">Place timeline</p>
+              <div id="details-timeline" class="timeline-list"></div>
+            </div>
+
+            <div class="facts-box hidden" id="facts-box">
+              <p class="source-label">Historical facts</p>
+              <div id="facts-list" class="facts-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel table-panel">
+        <div class="panel-header">
+          <h2>Active claims</h2>
+          <p>Rows update to match the selected year and filters.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Place</th>
+                <th>Role</th>
+                <th>Period</th>
+                <th>Political control</th>
+                <th>Owner</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="claims-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script id="claims-data" type="text/plain">
+branch,place_key,place_name,present_country,place_type,relation_type,branch_role,from_year,to_year,political_control,owner_entity,owner_type,individual_owner,acquisition_mode,confidence,source_label,source_url,notes
+nesvizh-kletsk-olyka,nesvizh,Niasvizh / Nesvizh,Belarus,town,branch_seat,core_seat,1513,1533,Grand Duchy of Lithuania,Radziwill family,family,"Jan Radziwill the Bearded via Anna Kishka; then Mikołaj and Jan",dowry_then_inheritance,medium,"Niasvizh Museum - History of Radziwills' family",https://niasvizh.by/en/history/istoriya_roda_radzivillov/,"The family-history page says Anna Kishka brought Niasvizh as dowry in 1513; full sole-heir status comes later."
+nesvizh-kletsk-olyka,nesvizh,Niasvizh / Nesvizh,Belarus,town,branch_seat,core_seat,1533,1569,Grand Duchy of Lithuania,Radziwill family,family,Mikołaj Radziwiłł the Black,inheritance,high,"Niasvizh Museum - History of town",https://niasvizh.by/en/history/town/,"Town page says Niasvizh became Radziwill property in 1533."
+nesvizh-kletsk-olyka,nesvizh,Niasvizh / Nesvizh,Belarus,town,branch_seat,core_seat,1569,1793,Polish-Lithuanian Commonwealth,Radziwill family / Niasvizh ordination,family,successive ordinats,branch_entail,medium,"Niasvizh Museum - History of Radziwills' family",https://niasvizh.by/en/history/istoriya_roda_radzivillov/,"Family-history page states there were 17 ordinats in Niasvizh over four centuries."
+nesvizh-kletsk-olyka,nesvizh,Niasvizh / Nesvizh,Belarus,town,branch_seat,core_seat,1793,1921,Russian Empire,Radziwill family,family,partial only,continued_estate_control,medium,"Niasvizh Museum - Niasvizh castle",https://niasvizh.by/en/history/dvortsovyy_kompleks/,"Public sources support continued family association, but the exact legal status and interruptions still need deeper reconstruction."
+nesvizh-kletsk-olyka,nesvizh,Niasvizh / Nesvizh,Belarus,town,branch_seat,core_seat,1921,1939,Poland,Radziwill family,family,partial only,continued_estate_control,medium,"UNESCO - Nesvizh",https://whc.unesco.org/en/list/1196/,"UNESCO says the family built and kept the ensemble from the 16th century until 1939."
+nesvizh-kletsk-olyka,olyka,Olyka / Ołyka,Ukraine,town,branch_seat,core_seat,1513,1569,Grand Duchy of Lithuania,Radziwill family,family,Jan Mykola Radziwill the Bearded via Anna Kishka line,dowry_then_inheritance,high,"Volyn Heritage - Olyka",https://www.volynspadok.org.ua/en/location/olyka/,"Source says Olyka passed through Anna Kishka's 1513 marriage to Jan Radziwill and became a Radziwill patrimony for 400 years."
+nesvizh-kletsk-olyka,olyka,Olyka / Ołyka,Ukraine,town,branch_seat,core_seat,1569,1795,Polish-Lithuanian Commonwealth,Radziwill family,family,not_normalized_yet,branch_entail,medium,"Volyn Heritage - Olyka",https://www.volynspadok.org.ua/en/location/olyka/,"Long family association is clear, but person-level succession still needs dedicated work."
+nesvizh-kletsk-olyka,olyka,Olyka / Ołyka,Ukraine,town,branch_seat,core_seat,1795,1918,Russian Empire,Radziwill family,family,partial only,continued_estate_control,medium,"Volyn Heritage - Olyka",https://www.volynspadok.org.ua/en/location/olyka/,"Source supports long-term family possession; confiscation and restoration details need stronger supporting citations."
+nesvizh-kletsk-olyka,olyka,Olyka / Ołyka,Ukraine,town,branch_seat,core_seat,1918,1939,Second Polish Republic,Radziwill family,family,partial only,continued_estate_control,medium,"Volyn Heritage - Olyka",https://www.volynspadok.org.ua/en/location/olyka/,"Interwar association remains visible in heritage summaries."
+nesvizh-kletsk-olyka,kletsk,Kletsk / Kleck / Klietsk,Belarus,town,branch_context,pre_branch_context,1522,1556,Grand Duchy of Lithuania,Bona Sforza,person,Bona Sforza,royal_grant,medium,"Spadchyna Belarus - Kletsk",https://spadchyna.info/ru/belarus/miensk-region/klecak-district/klecak/,"Useful pre-branch context: the town was under Bona before the Radziwill transfer."
+nesvizh-kletsk-olyka,kletsk,Kletsk / Kleck / Klietsk,Belarus,town,branch_seat,core_seat,1558,1586,Grand Duchy of Lithuania,Mikołaj Radziwiłł the Black / Radziwill family,family,Mikołaj Radziwiłł the Black,royal_transfer,high,"Pozdnyakov dissertation abstract - Kletsk X-XVIII centuries",https://cheloveknauka.com/kletsk-x-xviii-vv-istoriya-materialnoy-kultury-belorusskogo-feodalnogo-goroda,"The dissertation abstract states that after Bona's departure the town passed to Sigismund II and was finally transferred to Mikołaj Radziwiłł the Black in 1558."
+nesvizh-kletsk-olyka,kletsk,Kletsk / Kleck / Klietsk,Belarus,town,branch_seat,core_seat,1586,1690,Polish-Lithuanian Commonwealth,Kleck fee tail / Radziwill family,family,"Albrecht Radziwiłł, Jan Albrecht Radziwiłł, Michał Karol Radziwiłł, Stanisław Kazimierz Radziwiłł",branch_entail,high,"Szukaj w Archiwach - Radziwill family documents",https://www.szukajwarchiwach.gov.pl/en/seria?_Seria_delta=100&_Seria_id_serii=587750&_Seria_nameofjsp=jednostki&_Seria_resetCur=false&p_p_id=Seria&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal,"Archival metadata names Albrecht as I ordynat klecki, Jan Albrecht as II, Michał Karol as III, and Stanisław Kazimierz as IV; Echa Polesia also states the fee tail was founded in 1586 and Kleck became its main town."
+nesvizh-kletsk-olyka,kletsk,Kletsk / Kleck / Klietsk,Belarus,town,branch_seat,core_seat,1690,1793,Polish-Lithuanian Commonwealth,Kleck fee tail under the later Radziwill line,family,"Dominik Mikołaj Radziwiłł and successors",inheritance_after_line_extinction,medium,"Szukaj w Archiwach - Radziwill family documents",https://www.szukajwarchiwach.gov.pl/en/seria?_Seria_cur=2&_Seria_delta=200&_Seria_id_serii=587750&_Seria_nameofjsp=jednostki&_Seria_resetCur=false&p_p_id=Seria&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal,"Archival metadata names Dominik Mikołaj as V ordynat klecki after the 1690 death of Stanisław Kazimierz; this strongly supports continued Radziwill control even though the full ownership narrative still needs a dedicated synthesis."
+nesvizh-kletsk-olyka,kletsk,Kletsk / Kleck / Klietsk,Belarus,town,branch_seat,core_seat,1793,1874,Russian Empire,Kleck fee tail / Radziwill family,family,"Józef Mikołaj and later Michał Hieronim / Ludwik line",continued_fee_tail,medium,"Szukaj w Archiwach - Radziwill family documents",https://www.szukajwarchiwach.gov.pl/en/seria?_Seria_cur=2&_Seria_delta=200&_Seria_id_serii=587750&_Seria_nameofjsp=jednostki&_Seria_resetCur=false&p_p_id=Seria&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal,"Archival metadata includes Józef Mikołaj as VIII ordynat klecki; secondary Polish local-history sources say the independent Kleck fee tail lasted until 1874."
+nesvizh-kletsk-olyka,kletsk,Kletsk / Kleck / Klietsk,Belarus,town,branch_seat,core_seat,1874,1939,Russian Empire then Poland,merged Kleck-Nesvizh ordination / Radziwill family,family,"Antoni Wilhelm, Jerzy, Albrecht, Leon",merged_fee_tail,medium,"Echa Polesia - Kleck nad Łanią",https://polesie.org/13656/kleck-nad-lania-miasto-starozytne/,"Echa Polesia, quoting Jozafat Żyskar, says the independent Kleck fee tail lasted until 1874, when Leon transferred rights to Antoni of the Prussian line. Archival metadata later names Jerzy, Albrecht, and Leon as both Nieśwież and Kleck ordynats. Soviet annexation in 1939 ends the old order."
+nesvizh-kletsk-olyka,kletsk,Kletsk / Kleck / Klietsk,Belarus,town,branch_place,branch_presence,1550,1607,Grand Duchy of Lithuania / Polish-Lithuanian Commonwealth,Radziwill family,family,"Mikołaj Radziwiłł the Black; later Jerzy Radziwiłł",religious_patronage,low,"my-places.by - Kletsk Holy Trinity Church",https://my-places.by/en/places/kleck-ruiny-farnogo-kostela,"Local heritage page says Mikołaj Radziwiłł the Black handed the church to Calvinists in the 1560s and Jerzy Radziwiłł reconsecrated it in 1607; useful as branch-presence evidence, not final ownership proof."
+nesvizh-kletsk-olyka,kletsk,Kletsk / Kleck / Klietsk,Belarus,town,branch_place,branch_presence,1796,1796,Polish-Lithuanian Commonwealth,Count Radziwill,person,unnamed_count_radziwill,patronage,low,"Encyclopedia.com - Kletsk",https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/kletsk,"Secondary source says the Great Synagogue was completed in 1796 by the town owner, Count Radziwill."
+nesvizh-kletsk-olyka,kapyl,Kapyl / Kopyl,Belarus,town,branch_place,adjacent_holding,1612,1793,Polish-Lithuanian Commonwealth,Radziwill family,family,successors not yet normalized,inheritance_after_death_of_sofia_olelkowicz,high,"Spadchyna Belarus - Kapyl",https://spadchyna.info/ru/belarus/miensk-region/kapyl-district/kapyl/,"Spadchyna states that after the death of Princess Sofia in 1612 Kapyl passed to the Radziwills. It also records the 1652 grant of Magdeburg rights under Radziwill ownership."
+nesvizh-kletsk-olyka,kapyl,Kapyl / Kopyl,Belarus,town,branch_place,adjacent_holding,1793,1832,Russian Empire,Radziwill family,family,successors_not_normalized_yet,continued_estate_control,high,"Spadchyna Belarus - Kapyl",https://spadchyna.info/ru/belarus/miensk-region/kapyl-district/kapyl/,"Spadchyna states that after the 1793 partition Kapyl entered the Russian Empire and in 1832 was transferred to Wittgenstein, which gives a clean upper bound for Radziwill control."
+nesvizh-kletsk-olyka,mir,Mir,Belarus,town_and_castle,branch_place,adjacent_holding,1568,1813,Polish-Lithuanian Commonwealth then Russian Empire,Radziwill family,family,"Mikołaj Krzysztof Radziwiłł ""Sierotka"" and successors",inheritance_from_ilynich_line,medium,"History of Mir Castle",https://pages.uoregon.edu/rkimble/Mirweb/MirCastleHistory.html,"This source says N. Radzivill-Sirotka became owner in 1568 and that from 1569 until 1813 the town of Mir and surrounding estates were owned by the Radziwill family."
+radziwill-expansion,biala-podlaska,Biała Podlaska,Poland,city,expansion_place,adjacent_holding,1569,1795,Polish-Lithuanian Commonwealth,Radziwill family,family,"Aleksander Ludwik Radziwiłł and successors",ownership_transfer,high,"Biała Podlaska official city history",https://bialapodlaska.pl/en/225-biala-podlaska-zespol-zamkowy-radziwillow,"The city history and castle-complex page say Biała Podlaska changed ownership to the Radziwiłł family in 1569 and remained a major Radziwiłł residence."
+radziwill-expansion,biala-podlaska,Biała Podlaska,Poland,city,expansion_place,adjacent_holding,1795,1813,Austrian partition then Duchy of Warsaw,Radziwill family,family,"Dominik Hieronim Radziwiłł and predecessors",continued_estate_control,medium,"Wikipedia - Biała Podlaska",https://en.wikipedia.org/wiki/Bia%C5%82a_Podlaska,"Public summary sources indicate the town remained in Radziwiłł hands through the partition era until the death of Dominik Hieronim Radziwiłł in 1813."
+radziwill-expansion,slutsk,Slutsk,Belarus,city,expansion_place,adjacent_holding,1600,1793,Polish-Lithuanian Commonwealth,Radziwill family,family,"Bogusław Radziwiłł and successors",inheritance_after_death_of_sofia_olelkowicz,medium,"Spadchyna Belarus - Slutsk",https://spadchyna.info/ru/belarus/miensk-region/slucak-district/slucak/,"Spadchyna says Slutsk passed to the Radziwills after the death of Sofia Olelkowicz in 1600 and became a major Radziwill center."
+radziwill-expansion,slutsk,Slutsk,Belarus,city,expansion_place,adjacent_holding,1793,1832,Russian Empire,Radziwill family,family,successors_not_normalized_yet,continued_estate_control,medium,"Spadchyna Belarus - Slutsk",https://spadchyna.info/ru/belarus/miensk-region/slucak-district/slucak/,"Spadchyna gives 1832 as the confiscation point after the uprising, which provides a practical upper bound for the Radziwill phase."
+regional-owners,kopys,Kopys,Belarus,urban-type settlement,expansion_place,adjacent_holding,1500,1594,Grand Duchy of Lithuania then Polish-Lithuanian Commonwealth,Ostrogski family,family,not_normalized_yet,private_town_ownership,medium,"Wikipedia - Kopys",https://en.wikipedia.org/wiki/Kopys,"Public history summaries describe Kopys as a private town of the Ostrogski family before the Radziwiłł phase."
+regional-owners,kopys,Kopys,Belarus,urban-type settlement,expansion_place,adjacent_holding,1594,1772,Polish-Lithuanian Commonwealth,Radziwiłł family,family,not_normalized_yet,private_town_ownership,high,"Wikipedia - Kopys",https://en.wikipedia.org/wiki/Kopys,"Standard history summaries state that after 1594 Kopys belonged to the Radziwiłł family."
+regional-owners,kopys,Kopys,Belarus,urban-type settlement,expansion_place,adjacent_holding,1772,1832,Russian Empire,Radziwiłł family,family,not_normalized_yet,imperial_transition,medium,"Wikipedia - Kopys",https://en.wikipedia.org/wiki/Kopys,"Kopys entered the Russian Empire in 1772. The later imperial-period ownership transition still needs a stronger dedicated source, so this row keeps the late Radziwiłł phase conservative."
+regional-owners,shklow,Shklow,Belarus,city,expansion_place,adjacent_holding,1550,1708,Grand Duchy of Lithuania then Polish-Lithuanian Commonwealth,Chodkiewicz family,family,"Hieronim, Jan Hieronimowicz, Jan Karol and Aleksander Chodkiewicz",private_county_ownership,high,"Russian Wikipedia - Shklow",https://ru.wikipedia.org/wiki/%D0%A8%D0%BA%D0%BB%D0%BE%D0%B2,"Russian and Belarusian history summaries describe Shklow as a special county of the Chodkiewicz family; 17th-century ownership by Jan Karol and Aleksander Chodkiewicz is explicitly noted."
+regional-owners,shklow,Shklow,Belarus,city,expansion_place,adjacent_holding,1708,1772,Polish-Lithuanian Commonwealth,Sapieha family,family,Kazimierz Jan Sapieha,private_town_ownership,high,"Russian Wikipedia - Shklow",https://ru.wikipedia.org/wiki/%D0%A8%D0%BA%D0%BB%D0%BE%D0%B2,"The town is explicitly described as belonging to Kazimierz Jan Sapieha in 1708."
+regional-owners,shklow,Shklow,Belarus,city,expansion_place,adjacent_holding,1772,1917,Russian Empire,Russian imperial state,state,N/A,imperial_annexation,high,"Ruwiki - Shklow",https://ru.ruwiki.ru/wiki/%D0%A8%D0%BA%D0%BB%D0%BE%D0%B2,"Standard town histories agree Shklow entered the Russian Empire in 1772."
+czartoryski-belarus,stolbtsy,Stolbtsy / Stowbtsy,Belarus,town,expansion_place,adjacent_holding,1511,1582,Grand Duchy of Lithuania,Slushka family,family,not_normalized_yet,private_estate_ownership,medium,"JewishGen - Stolbtsy summary",https://www.jewishgen.org/belarus/lists/Economic/STOLBSUM1.html,"JewishGen describes Stolbtsy as a private estate of the Slushka family in the first half of the 16th century."
+czartoryski-belarus,stolbtsy,Stolbtsy / Stowbtsy,Belarus,town,expansion_place,adjacent_holding,1582,1623,Grand Duchy of Lithuania then Polish-Lithuanian Commonwealth,ownership disputed: Radziwiłł or Slushka,family,not_normalized_yet,conflicting_summary_sources,low,"JewishGen - Stolbtsy summary",https://www.jewishgen.org/belarus/lists/Economic/STOLBSUM1.html,"JewishGen says Stolbtsy became part of Radziwiłł landholding in 1582, but Spadchyna says A. Slushka owned the town in the early 17th century."
+czartoryski-belarus,stolbtsy,Stolbtsy / Stowbtsy,Belarus,town,expansion_place,adjacent_holding,1623,1700,Polish-Lithuanian Commonwealth,Slushka family,family,A. Slushka,private_estate_ownership,medium,"Spadchyna Belarus - Stolbtsy",https://spadchyna.info/ru/belarus/miensk-region/stoupcy-district/stoupcy/,"Spadchyna says Stolbtsy belonged to A. Slushka, who founded the Catholic church here in 1623."
+czartoryski-belarus,stolbtsy,Stolbtsy / Stowbtsy,Belarus,town,expansion_place,adjacent_holding,1700,1728,Polish-Lithuanian Commonwealth,Dengehoff family,family,S. Dengehoff,private_estate_ownership,medium,"Spadchyna Belarus - Stolbtsy",https://spadchyna.info/ru/belarus/miensk-region/stoupcy-district/stoupcy/,"Spadchyna says Stolbtsy belonged to S. Dengehoff in the early 18th century."
+czartoryski-belarus,stolbtsy,Stolbtsy / Stowbtsy,Belarus,town,expansion_place,adjacent_holding,1728,1793,Polish-Lithuanian Commonwealth,Czartoryski family,family,not_normalized_yet,ownership_transfer,high,"Spadchyna Belarus - Stolbtsy",https://spadchyna.info/ru/belarus/miensk-region/stoupcy-district/stoupcy/,"Spadchyna says Stolbtsy passed to Czartoryski in 1728 and became the center of a county / estate."
+czartoryski-belarus,stolbtsy,Stolbtsy / Stowbtsy,Belarus,town,expansion_place,adjacent_holding,1793,1831,Russian Empire,Czartoryski family,family,not_normalized_yet,continued_estate_control,high,"Spadchyna Belarus - Stolbtsy",https://spadchyna.info/ru/belarus/miensk-region/stoupcy-district/stoupcy/,"The same source says Russian authorities confiscated Stolbtsy from the Czartoryskis after the 1830-1831 uprising."
+czartoryski-belarus,stolbtsy,Stolbtsy / Stowbtsy,Belarus,town,expansion_place,adjacent_holding,1831,1917,Russian Empire,Russian imperial treasury,state,N/A,confiscation_to_treasury,high,"Spadchyna Belarus - Stolbtsy",https://spadchyna.info/ru/belarus/miensk-region/stoupcy-district/stoupcy/,"After the uprising, Stolbtsy was confiscated from the Czartoryskis and transferred to the treasury."
+czartoryski-belarus,gomel,Gomel,Belarus,city,expansion_place,adjacent_holding,1667,1690,Polish-Lithuanian Commonwealth,M. K. Radziwiłł,family,not_normalized_yet,post_andrusovo_transfer,medium,"Wikipedia - Gomel",https://en.wikipedia.org/wiki/Gomel,"After the Truce of Andrusovo Gomel returned to the Commonwealth and first belonged to M. K. Radvila."
+czartoryski-belarus,gomel,Gomel,Belarus,city,expansion_place,adjacent_holding,1690,1772,Polish-Lithuanian Commonwealth,Czartoryski family,family,"Michael Frederick Czartoryski and predecessors",private_town_ownership,high,"Wikipedia - Gomel Palace",https://en.wikipedia.org/wiki/Gomel_Palace,"The palace history says the later Rumyantsev palace replaced the ruined castle of Gomel's previous owner, Michael Frederick Czartoryski; general Gomel history says the town belonged to the Czartoryski family until annexation."
+czartoryski-belarus,gomel,Gomel,Belarus,city,expansion_place,adjacent_holding,1772,1775,Russian Empire,Russian imperial treasury,state,N/A,confiscation_to_treasury,high,"Wikipedia - Gomel",https://en.wikipedia.org/wiki/Gomel,"After the First Partition Gomel was confiscated by the Russian imperial treasury."
+olelkovich-belarus,kapyl,Kapyl / Kopyl,Belarus,town,expansion_place,adjacent_holding,1395,1612,Grand Duchy of Lithuania then Polish-Lithuanian Commonwealth,Olelkovich family,family,"Oleksandr Olelkovich and descendants",dynastic_principality_control,high,"Spadchyna Belarus - Kapyl",https://spadchyna.info/ru/belarus/miensk-region/kapyl-district/kapyl/,"Spadchyna says that in 1395 Prince Vladimir Olgerdovich gave Kapyl to his son Oleksandr, and from then until 1612 the town remained in the hands of the Olelkovich line."
+olelkovich-belarus,slutsk,Slutsk,Belarus,city,expansion_place,adjacent_holding,1450,1592,Grand Duchy of Lithuania then Polish-Lithuanian Commonwealth,Olelkovich family,family,"Yuri Olelkovich and sons",dynastic_principality_control,medium,"Spadchyna Belarus - Slutsk",https://spadchyna.info/ru/belarus/miensk-region/slucak-district/slucak/,"Spadchyna identifies Slutsk as the center of the Olelkovich-Slutsk line and says the city was divided among Yuri's sons after his death."
+olelkovich-belarus,slutsk,Slutsk,Belarus,city,expansion_place,adjacent_holding,1592,1612,Polish-Lithuanian Commonwealth,Sofia Olelkovich,person,Sofia Olelkovich,reunification_under_single_heiress,high,"Spadchyna Belarus - Slutsk",https://spadchyna.info/ru/belarus/miensk-region/slucak-district/slucak/,"Spadchyna says the city was reunited under Sofia Olelkovich in 1592 and passed to Janusz Radziwiłł after her death in 1612."
+multi-family,kosava,Kosava / Kossovo,Belarus,town,expansion_place,adjacent_holding,1494,1600,Grand Duchy of Lithuania,Chreptowicz family,family,I. Chreptowicz,private_town_ownership,medium,"Spadchyna Belarus - Kosava",https://spadchyna.info/ru/belarus/bierascie-region/ivacevicy-district/kosau/,"Spadchyna says the grand duke transferred the town to I. Chreptowicz in 1494."
+multi-family,kosava,Kosava / Kossovo,Belarus,town,expansion_place,adjacent_holding,1600,1795,Polish-Lithuanian Commonwealth,Flemming / Czartoryski families,family,not_normalized_yet,multi_family_private_town_ownership,medium,"Spadchyna Belarus - Kosava",https://spadchyna.info/ru/belarus/bierascie-region/ivacevicy-district/kosau/,"Spadchyna says the town later belonged at different times to the Flemming and Czartoryski families."
+multi-family,kosava,Kosava / Kossovo,Belarus,town,expansion_place,adjacent_holding,1795,1821,Russian Empire,earlier noble ownership continues,unknown,N/A,post_partition_unclear,low,"Wikipedia - Kosava, Belarus",https://en.wikipedia.org/wiki/Kosava%2C_Belarus,"The town entered the Russian Empire after the Third Partition, but the precise owner sequence before the Pusłowski purchase is not yet normalized."
+multi-family,kosava,Kosava / Kossovo,Belarus,town,expansion_place,adjacent_holding,1821,1863,Russian Empire,Pusłowski family,family,Wojciech Pusłowski and successors,estate_purchase,high,"Wikipedia - Kosava Castle",https://en.wikipedia.org/wiki/Kosava_Castle,"The estate was purchased in 1821 by Count Wojciech Pusłowski."
+tyszkiewicz-belarus,valozhyn,Valozhyn,Belarus,city,expansion_place,adjacent_holding,1450,1542,Grand Duchy of Lithuania,Monvid then Gashtold families,family,not_normalized_yet,early_private_town_ownership,medium,"Russian Wikipedia - Valozhyn",https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%BB%D0%BE%D0%B6%D0%B8%D0%BD,"Standard town histories say Valozhyn first belonged to the Monvids and then to the Gashtolds."
+tyszkiewicz-belarus,valozhyn,Valozhyn,Belarus,city,expansion_place,adjacent_holding,1542,1614,Grand Duchy of Lithuania then Polish-Lithuanian Commonwealth,crown then Sigismund Augustus, later Krzysztof Radziwiłł,state,not_normalized_yet,crown_and_later_transfer_context,medium,"Russian Wikipedia - Valozhyn",https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%BB%D0%BE%D0%B6%D0%B8%D0%BD,"After Stanisław Gashtold died childless in 1542, Valozhyn passed to the crown and then to Sigismund Augustus; in 1614 Krzysztof Radziwiłł sold the town."
+tyszkiewicz-belarus,valozhyn,Valozhyn,Belarus,city,expansion_place,adjacent_holding,1614,1803,Polish-Lithuanian Commonwealth then Russian Empire,Slushka family, later Adam Czartoryski,family,not_normalized_yet,pre_tyszkiewicz_private_ownership,medium,"Russian Wikipedia - Valozhyn",https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%BB%D0%BE%D0%B6%D0%B8%D0%BD,"The 1614 sale by Krzysztof Radziwiłł transferred Valozhyn to Alexander Slushka; the 1803 sale record shows Adam Czartoryski as owner immediately before the Tyszkiewicz purchase."
+tyszkiewicz-belarus,valozhyn,Valozhyn,Belarus,city,expansion_place,adjacent_holding,1803,1917,Russian Empire,Tyszkiewicz family,family,Józef Ignacy Tyszkiewicz and successors,estate_purchase,high,"Russian Wikipedia - Valozhyn",https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%BB%D0%BE%D0%B6%D0%B8%D0%BD,"On 10 March 1803 Adam Czartoryski sold Valozhyn to Józef Ignacy Tyszkiewicz; 19th-century histories continue to identify the town and estate with the Tyszkiewicz family."
+tyszkiewicz-belarus,svislach,Svislach,Belarus,town,expansion_place,adjacent_holding,1581,1667,Polish-Lithuanian Commonwealth,Chodkiewicz family,family,not_normalized_yet,private_town_ownership,medium,"Russian Wikipedia - Svislach District",https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D0%B8%D1%81%D0%BB%D0%BE%D1%87%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD,"District and town histories say the place again passed to the Chodkiewicz family in 1581."
+tyszkiewicz-belarus,svislach,Svislach,Belarus,town,expansion_place,adjacent_holding,1667,1778,Polish-Lithuanian Commonwealth,Krzyszpin-Kirszenstein line,family,not_normalized_yet,private_town_ownership,medium,"Russian Wikipedia - Svislach",https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D0%B8%D1%81%D0%BB%D0%BE%D1%87%D1%8C_%28%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%29,"Town histories say the place belonged to the Prussian landowner Krzyszpin-Kirszenstein from 1667."
+tyszkiewicz-belarus,svislach,Svislach,Belarus,town,expansion_place,adjacent_holding,1778,1830,Russian Empire,Tyszkiewicz family,family,Wincenty Tyszkiewicz,urban_redevelopment,high,"Russian Wikipedia - Svislach",https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D0%B8%D1%81%D0%BB%D0%BE%D1%87%D1%8C_%28%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%29,"Town history explicitly says Wincenty Tyszkiewicz became owner in 1778 and transformed the town."
+tyszkiewicz-belarus,svislach,Svislach,Belarus,town,expansion_place,adjacent_holding,1813,1831,Russian Empire,Tadeusz Tyszkiewicz,family,Tadeusz Tyszkiewicz,county_inheritance,high,"Russian Wikipedia - Tadeusz Tyszkiewicz",https://ru.wikipedia.org/wiki/%D0%A2%D1%8B%D1%88%D0%BA%D0%B5%D0%B2%D0%B8%D1%87%2C_%D0%A2%D0%B0%D0%B4%D0%B5%D1%83%D1%88,"Tadeusz Tyszkiewicz inherited the Svislach county in 1813 and lived there."
+multi-family,karelichy,Karelichy / Korelicze,Belarus,town,expansion_place,adjacent_holding,1400,1600,Grand Duchy of Lithuania then Polish-Lithuanian Commonwealth,grand-ducal then Czartoryski phase not yet tightly dated,unknown,N/A,pre_radziwill_unclear,low,"Wikipedia - Karelichy",https://en.wikipedia.org/wiki/Karelichy,"Summary histories say the town was first a possession of the grand dukes and later belonged to the Czartoryskis, but the exact transition date is still unclear."
+multi-family,karelichy,Karelichy / Korelicze,Belarus,town,expansion_place,adjacent_holding,1600,1795,Polish-Lithuanian Commonwealth,Radziwiłł family,family,not_normalized_yet,allodial_estate_and_manufactory,high,"Krakow Museum - Craftsmen, workshops and their signs",https://wystawa.bronibarwa.org.pl/en/sciezki/craftsmen-workshops-and-their-signs/,"Museum-level sources and Polish memoir material support Korelicze as a Radziwiłł estate and site of a notable manufactory."
+multi-family,karelichy,Karelichy / Korelicze,Belarus,town,expansion_place,adjacent_holding,1795,1917,Russian Empire,later owner sequence not yet normalized,unknown,N/A,post_partition_unclear,low,"Wikipedia - Karelichy",https://en.wikipedia.org/wiki/Karelichy,"The later imperial-period ownership chain still needs dedicated work."
+czartoryski-belarus,logoysk,Logoysk,Belarus,town,expansion_place,adjacent_holding,1460,1528,Grand Duchy of Lithuania,Czartoryski family,family,Alexander Czartoryski and descendants,grant_from_casimir,high,"Logoysk museum - History",https://logoyskmuseum.com/en/history-en/112813-about-logoysk/,"The museum history says Grand Duke Casimir granted Logoysk to Alexander Czartoryski in 1460."
+czartoryski-belarus,logoysk,Logoysk,Belarus,town,expansion_place,adjacent_holding,1528,1531,Grand Duchy of Lithuania,transition from Czartoryski to Tyszkiewicz,family,Vasily Tyszkiewicz,marriage_and_inheritance_transfer,high,"Logoysk museum - History",https://logoyskmuseum.com/en/history-en/112813-about-logoysk/,"The museum history says Vasily Tyszkiewicz received both parts of Logoysk from the granddaughters of Alexander Czartoryski in 1528 and 1531."
+czartoryski-belarus,logoysk,Logoysk,Belarus,town,expansion_place,adjacent_holding,1531,1917,Tyszkiewicz-era then Russian Empire,Tyszkiewicz family,family,not_normalized_yet,continued_family_control,high,"Spadchyna Belarus - Logoysk",https://spadchyna.info/ru/belarus/miensk-region/lahojsk-district/lahojsk/,"Standard Logoysk histories identify the Tyszkiewicz line as the later major owners and place their residence on the site of the older Czartoryski manor."
+czartoryski-belarus,pleshchenitsy,Pleshchenitsy,Belarus,town,expansion_place,estate,1450,1492,Grand Duchy of Lithuania,Czartoryski family,family,not_normalized_yet,regional_family_ownership,medium,"Spadchyna Belarus - Pleshchenitsy",https://spadchyna.info/ru/belarus/miensk-region/lahojsk-district/plescanicy/,"Spadchyna says Pleshchenitsy first belonged to the Czartoryskis because they owned the wider Logoysk area."
+czartoryski-belarus,pleshchenitsy,Pleshchenitsy,Belarus,town,expansion_place,estate,1492,1530,Grand Duchy of Lithuania,Avdotya Czartoryska,person,Avdotya Czartoryska,lifetime_possession_privilege,high,"Spadchyna Belarus - Pleshchenitsy",https://spadchyna.info/ru/belarus/miensk-region/lahojsk-district/plescanicy/,"After 1492, a privilege of Grand Duke Alexander confirmed lifetime possession of Pleshchenitsy for Avdotya Czartoryska."
+czartoryski-belarus,pleshchenitsy,Pleshchenitsy,Belarus,town,expansion_place,estate,1530,1600,Grand Duchy of Lithuania,V. I. Salomerecki and descendants,family,V. I. Salomerecki,inheritance_after_death_of_avdotya,high,"Spadchyna Belarus - Pleshchenitsy",https://spadchyna.info/ru/belarus/miensk-region/lahojsk-district/plescanicy/,"Around 1530, after Avdotya's death, the estate passed to V. I. Salomerecki and then his descendants."
+czartoryski-belarus,pokolyubichi,Pokolyubichi,Belarus,village,expansion_place,estate,1500,1772,Grand Duchy of Lithuania then Polish-Lithuanian Commonwealth,Czartoryski family,family,not_normalized_yet,estate_holding,medium,"Spadchyna Belarus - Pokolyubichi",https://spadchyna.info/ru/belarus/homiel-region/homiel-district/pakalubicy/,"Spadchyna says Pokolyubichi is known from the 16th century as a village in the Rechytsa district and a holding of the Czartoryski family."
+czartoryski-belarus,pokolyubichi,Pokolyubichi,Belarus,village,expansion_place,estate,1772,1917,Russian Empire,owner after annexation not yet normalized,unknown,N/A,post_partition_unknown,low,"Spadchyna Belarus - Pokolyubichi",https://spadchyna.info/ru/belarus/homiel-region/homiel-district/pakalubicy/,"The Czartoryski holding is clear for the earlier period, but the post-1772 owner chain is not yet established in this pass."
+nesvizh-kletsk-olyka,radziwillimonty,Radziwillimonty / Krasnaya Zvezda,Belarus,estate,branch_place,estate,1700,1799,Polish-Lithuanian Commonwealth,Radziwill family,family,not_normalized_yet,estate_control,low,"my-places.by - Radziwill Manor",https://my-places.by/en/places/krasnoj-zvezdoj-radzivillimonty-usadba-radzivillov,"Local heritage page describes an 18th-century Radziwill manor in Kletsk district; useful as a lead for the Kletsk orbit."
+nesvizh-kletsk-olyka,naliboki,Naliboki / Nalibaki,Belarus,town_and_forest,branch_place,estate_cluster,1555,1793,Grand Duchy of Lithuania / Polish-Lithuanian Commonwealth,Radziwill family,family,"Mikołaj Radziwiłł the Black initiates concentration; later Anna Radziwiłł active in 1722",purchase_then_estate_management,low,"Naliboki Forest article",https://www.nalibokiforest.info/post/naliboki-forest-in-16th-18th-centuries-when-the-terrain-was-owned-radzivils-and-khraptoviches,"Non-official but detailed local-history article links Naliboki, Dzierawnoye, and Khatava to the Niasvizh branch's forest economy."
+radziwill-expansion,orsha,Orsha / Орша,Belarus,town,religious_foundation,regional_centre,1320,1514,Grand Duchy of Lithuania,Grand Duchy (royal town),state,N/A,part_of_gdl,high,"Orsha - Wikipedia",https://en.wikipedia.org/wiki/Orsha,"Orsha became part of GDL in 1320; castle built 1398-1407. Battle of Orsha 1514 was major Polish-Lithuanian victory over Muscovy."
+radziwill-expansion,orsha,Orsha / Орша,Belarus,town,religious_presence,religious_presence,1555,1620,Grand Duchy of Lithuania,Grand Duchy (royal town),state,Radziwill religious patron only: Mikołaj Radziwiłł the Black,religious_patronage,medium,"Orsha - Wikipedia",https://en.wikipedia.org/wiki/Orsha,"Orsha was a royal GDL town. Mikołaj Radziwiłł the Black founded a Calvinist order here in 1555 — religious patronage only, not ownership."
+radziwill-expansion,orsha,Orsha / Орша,Belarus,town,religious_foundation,regional_centre,1620,1772,Polish-Lithuanian Commonwealth,Orsha town (Magdeburg rights),state,N/A,magdeburg_charter,medium,"Orsha history - mark-horner.com",https://mark-horner.com/index_2.php?location=orsha,"Orsha received Magdeburg Law on 1620-12-13; administrative centre of Oršanski poviet in Vitebsk Voivodeship."
+radziwill-expansion,baran,Baran / Барань,Belarus,town,estate,estate,1518,1587,Grand Duchy of Lithuania,Ostrogski family,family,K. I. Ostrogski then I. K. Ostrogski,estate_holding,medium,"Барань — Википедия",https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D1%80%D0%B0%D0%BD%D1%8C,"In 1518 village Baran belonged to prince K. I. Ostrogski; from 1541 to his son I. K. Ostrogski. Listed as part of Kopys estate in 1591."
+radziwill-expansion,baran,Baran / Барань,Belarus,town,estate,estate,1587,1598,Grand Duchy of Lithuania,Radziwill family (Biržai branch),family,Mikołaj Radziwiłł,arms_manufactory,medium,"Zonal State Archive Orsha - History of Baran",https://archives.gov.by/wp-content/uploads/files/goroda_Belarusi/zgaorsh_istoriya_baran.pdf,"In 1587 Mikołaj Radziwiłł established an arms manufactory producing cannonballs and bullets for Kopys and Biržai castles."
+radziwill-expansion,baran,Baran / Барань,Belarus,town,estate,estate,1598,1772,Grand Duchy of Lithuania / Polish-Lithuanian Commonwealth,Radziwill family (Biržai branch),family,Krzysztof Radziwiłł (hetman),charter_foundation,high,"Zonal State Archive Orsha - History of Baran",https://archives.gov.by/wp-content/uploads/files/goroda_Belarusi/zgaorsh_istoriya_baran.pdf,"On 1598-10-30 hetman Krzysztof Radziwiłł issued a charter founding the town on the Barysaŭ-Orsha highway with tax privileges for craftsmen."
+radziwill-expansion,baran,Baran / Барань,Belarus,town,estate,confiscated,1772,1917,Russian Empire,Russian Imperial treasury,state,N/A,confiscation_after_partition,high,"Барань — Википедия",https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D1%80%D0%B0%D0%BD%D1%8C,"After the First Partition of Poland in 1772 Baran was confiscated from the Radziwills and transferred to the Russian Imperial treasury."
+radziwill-expansion,kopys,Kopys / Копысь,Belarus,town,estate,estate,1059,1594,Grand Duchy of Lithuania,Ostrogski family then Radziwill,family,Ostrogski princes,estate_holding,medium,"Копысь — Википедия",https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BF%D1%8B%D1%81%D1%8C,"First mentioned 1059. In 16th c. owned by Ostrogski princes. Centre of artistic and industrial ceramics (16th-20th c.)."
+radziwill-expansion,kopys,Kopys / Копысь,Belarus,town,estate,estate,1594,1772,Polish-Lithuanian Commonwealth,Radziwill family (Biržai branch),family,not_normalized_yet,inheritance_from_ostrogski,high,"Копысь — Википедия",https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BF%D1%8B%D1%81%D1%8C,"From 1594 until the First Partition Kopys was owned by the Radziwill Biržai branch. Famous ceramics centre; masters deported to Muscovy during 1654-1667 wars."
+regional-owners,smolyany,Smolyany / Смаляны,Belarus,town_and_castle,castle_seat,magnate_seat,1480,1518,Grand Duchy of Lithuania,Bielski princes,family,not_normalized_yet,estate_holding,medium,"Смолянский замок — turby.by",https://turby.by/restaurant/smolyanskij-zamok-belyj-kovel,"Smolyany initially held by princes Bielski before passing to Ostrogski."
+regional-owners,smolyany,Smolyany / Смаляны,Belarus,town_and_castle,castle_seat,magnate_seat,1518,1543,Grand Duchy of Lithuania,Ostrogski then Kurbsky,family,"Konstanty Ostrogski; then Andrei Kurbsky",estate_transfer,medium,"Planetabelarus - Smolyany",https://planetabelarus.by/publications/smolyany-ot-filona-kmity-chernobylskoga-do-zamka-belyy-kovel/,"Ostrogski held Smolyany; later Andrei Kurbsky received it and exchanged it with Sanguszko for Kovel."
+regional-owners,smolyany,Smolyany / Смаляны,Belarus,town_and_castle,castle_seat,magnate_seat,1543,1620,Grand Duchy of Lithuania,Sanguszko family (Kowelski line),family,Vasily Sanguszko,exchange_with_queen_bona,high,"Smolany zamek — forum.zamki.pl",http://www.forum.zamki.pl/viewtopic.php?t=2509,"In 1543 Prince Wasyl Sanguszko exchanged Kowel with Queen Bona Sforza receiving Smolyany, Obolce and Horwol."
+regional-owners,smolyany,Smolyany / Смаляны,Belarus,town_and_castle,castle_seat,magnate_seat,1620,1706,Polish-Lithuanian Commonwealth,Sanguszko family (Kowelski line),family,Szymon Samuel Sanguszko built castle,castle_construction,high,"Biely Kovieĺ Castle - Ancient History Sites",https://www.ancient-history-sites.com/sites/biely-kovie-castle/,"Szymon Samuel Sanguszko built the White Kovel castle (~1610s-1620s): Renaissance fortress 25x50m with corner towers. Destroyed in Northern War when Peter I ordered it blown up after Pavieł Karoĺ Sanguszko sided with Sweden."
+regional-owners,dubrovna,Dubrovna / Дуброўна,Belarus,town_and_castle,castle_seat,magnate_seat,1380,1514,Grand Duchy of Lithuania,Hlebowicz family,family,Yuri Hlebowicz (Smolensk namestnik),grant_from_grand_duke,high,"Дубровно — Википедия",https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D0%BD%D0%BE,"In the late 14th c. Grand Duke Casimir granted these lands to Yuri Hlebowicz. The Hlebowicz family built a castle (16th-18th c.) with wooden-earth fortifications on the Dnieper."
+regional-owners,dubrovna,Dubrovna / Дуброўна,Belarus,town_and_castle,castle_seat,magnate_seat,1514,1630,Grand Duchy of Lithuania,Hlebowicz family,family,"Mikołaj Hlebowicz; Jerzy Karol Hlebowicz",continued_family_control,high,"Iz istorii Dubrovno - vladeltsy",http://tutejszy.ru/vitebskaya/dubrovenskij/dubrovno/302-iz-istorii-dubrovno-vladeltsy,"First written mention 1514 during Lithuanian-Muscovite War. Mikołaj Hlebowicz founded Bernardine church and monastery in 1630. Jerzy Karol Hlebowicz held garrison of 100 Hungarian infantry."
+regional-owners,dubrovna,Dubrovna / Дуброўна,Belarus,town_and_castle,castle_seat,magnate_seat,1630,1772,Polish-Lithuanian Commonwealth,Sapieha family (Dubrovenskoye grafstvo),family,not_normalized_yet,purchase_or_inheritance,medium,"Dubrowna - Wikipedia",https://en.wikipedia.org/wiki/Dubrowna,"Dubrovna passed to the Sapieha family as a private county (grafstvo) in the Vitebsk Voivodeship."
+regional-owners,dubrovna,Dubrovna / Дуброўна,Belarus,town_and_castle,estate,industrial_centre,1780,1791,Russian Empire,Prince Grigory Potemkin,person,Grigory Potemkin,purchase_from_sapieha,high,"Дубровно — Википедия",https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D0%BD%D0%BE,"Potemkin purchased the Dubrovna county from Kazimierz Sapieha in the 1780s and built the first watch factory in the Russian Empire (1784). 3 watches now in the Hermitage. Factory moved to Moscow by Catherine II order in 1791."
+regional-owners,kochanava,Kochanava / Коханово,Belarus,town,administrative_unit,minor_settlement,1506,1772,Grand Duchy of Lithuania / Polish-Lithuanian Commonwealth,unknown (minor gentry),unknown,N/A,charter_mention,low,"Коханово — Википедия",https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%85%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE,"First mentioned 1506 in charter of King Sigismund I. Part of Oršanski poviet in Vitebsk Voivodeship. No major magnate ownership identified; burned by French troops in 1812."
+regional-owners,krapivno,Krapivno / Крапівна,Belarus,village,battlefield,historical_site,1514,1514,Grand Duchy of Lithuania,N/A (battlefield),state,N/A,battle_site,high,"Крапивно — fotobel.by",https://www.fotobel.by/vitebskaya-oblast/krapivno/,"Krapivno field (Krapivenskoye pole) is the site of the Battle of Orsha (1514). Church of St. Alexander Nevsky (19th c.) survives."
+    </script>
+    <script id="facts-data" type="text/plain">
+place_key,fact_key,category,year_approx,title,description,source_label,source_url
+orsha,orsha_castle_build,document,1407-07-03,Vytautas requests master mason for Orsha castle (letter No. CCCLXIX),"On 3 July 1407 Grand Duke Vytautas wrote from Orsha to the Marshal of the Teutonic Order: a German master mason sent from Königsberg had left for personal business promising to return by Pentecost but never came back. Vytautas ordered all construction halted without the mason and urgently requested his return or a replacement so the work would not stand idle. Original on paper with detaching seal held at the Königsberg archive (now GStA PK Berlin). The Grand Master acknowledged receipt in his reply of 2 September 1407 (No. CCCLXX).",Codex epistolaris Vitoldi No. CCCLXIX p. 150 (Prochaska 1882),https://polona.pl/item/codex-epistolaris-vitoldi-magni-ducis-lithuaniae-1376-1430%2CNzIzMzkw/
+orsha,orsha_castle_masonry,architecture,early 15th c.,Striped masonry technique (паласатая муроўка),"The castle used the striped masonry technique (Belarusian: паласатая муроўка; Lithuanian: baltiškas mūras) — alternating courses of brick and dressed fieldstone. This was a hallmark of Grand Duchy of Lithuania fortification construction in the late 14th–early 15th centuries and is shared with other Vytautas-era castles. The 1407 letter confirms a German Baumeister from Königsberg directed the work.",Tkachev – Zamki Belarusi (2002) pp. 81-86,https://be.wikipedia.org/wiki/%D0%90%D1%80%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D1%96_%D0%B7%D0%B0%D0%BC%D0%B0%D0%BA
+orsha,orsha_castle_inventory,document,1560,1560 inventory: 5 towers and large arsenal,"A 1560 inventory of Orsha castle records 5 towers with 38 iron cannons and 300 hook-guns along with substantial gunpowder stocks. The document provides the clearest snapshot of the castle's military capacity at its peak under the Polish-Lithuanian Commonwealth.",Arshanski zamak – Belarusian Wikipedia,https://be.wikipedia.org/wiki/%D0%90%D1%80%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D1%96_%D0%B7%D0%B0%D0%BC%D0%B0%D0%BA
+orsha,orsha_battle_1514,battle,1514,Battle of Orsha — major Commonwealth victory,"The Battle of Orsha (8 September 1514) was fought near the castle when a Lithuanian-Polish army under Konstanty Ostrogski defeated a far larger Muscovite force. The castle served as the campaign's forward base. The engagement is commemorated in a large contemporary painting now held in Warsaw.",Wikipedia – Battle of Orsha,https://en.wikipedia.org/wiki/Battle_of_Orsha
+orsha,orsha_castle_archaeology,archaeology,2003,2003 excavations reveal castle foundations,"In 2003 archaeologist A. M. Zhilinsky led excavations on the promontory at the confluence of the Orshytsa and Dnieper rivers. The team uncovered brick foundations and fragments of striped masonry consistent with 15th-century construction — the first systematic archaeological investigation of the castle site.",Arshanski zamak – Belarusian Wikipedia,https://be.wikipedia.org/wiki/%D0%90%D1%80%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D1%96_%D0%B7%D0%B0%D0%BC%D0%B0%D0%BA
+orsha,orsha_castle_destruction,battle,1654-1667,Destruction during Russo-Polish War,"Orsha castle was severely damaged when Russian forces captured the town during the Russo-Polish War of 1654–1667. The fortifications were not substantially rebuilt and the castle fell into ruin. Today only the promontory earthworks and fragmentary masonry survive above ground.",Orsha – Belarusian Wikipedia,https://be.wikipedia.org/wiki/%D0%90%D1%80%D1%88%D0%B0
+    </script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

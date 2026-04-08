@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex epistolaris Vitoldi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f0e8;
+      --surface: #fffdf8;
+      --border: #d4c9b0;
+      --accent: #5c3d1e;
+      --accent-light: #8b6c42;
+      --text: #2a1f0f;
+      --text-muted: #7a6a50;
+      --nav-h: 56px;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Manrope', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* ── Header ── */
+    header {
+      height: var(--nav-h);
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .header-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-title span {
+      opacity: 0.65;
+      font-style: italic;
+      font-size: 0.9em;
+    }
+
+    /* ── Language toggle ── */
+    .lang-toggle {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .lang-btn.active {
+      background: rgba(255,255,255,0.9);
+      color: var(--accent);
+      border-color: transparent;
+    }
+    .lang-btn:not(.active):hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* ── Main layout ── */
+    .layout {
+      display: flex;
+      height: calc(100vh - var(--nav-h));
+      overflow: hidden;
+    }
+
+    /* ── Scan panel ── */
+    .scan-panel {
+      width: 48%;
+      min-width: 280px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      background: #1a1410;
+      overflow: hidden;
+      position: relative;
+    }
+    .scan-img-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 12px;
+    }
+    .scan-img-wrap.zoomable {
+      cursor: grab;
+    }
+    .scan-img-wrap.zoom-dragging {
+      cursor: grabbing;
+    }
+    .scan-img-wrap.zoomable img {
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .scan-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 3px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    }
+    .scan-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: #c4b49c;
+      text-align: center;
+      padding: 24px;
+    }
+    .scan-fallback p {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      max-width: 260px;
+      line-height: 1.5;
+    }
+    .scan-link-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: background 0.15s;
+    }
+    .scan-link-btn:hover { background: var(--accent-light); }
+    .scan-zoom-controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 6px;
+      background: rgba(20, 15, 10, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(2px);
+      z-index: 2;
+    }
+    .zoom-btn {
+      min-width: 34px;
+      height: 30px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.06);
+      color: #f7ebd7;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 0 8px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .zoom-btn:hover {
+      background: rgba(255,255,255,0.14);
+      border-color: rgba(255,255,255,0.42);
+    }
+    .zoom-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .zoom-value {
+      min-width: 54px;
+    }
+
+    /* ── Translation panel ── */
+    .trans-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .trans-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px 40px;
+    }
+
+    /* ── Page label ── */
+    .page-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Markdown typography ── */
+    .prose { max-width: 660px; }
+
+    .prose h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .prose h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 32px;
+      margin-bottom: 8px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .prose h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .prose h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+    .prose p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .prose p strong {
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .prose p em { color: var(--text-muted); font-size: 0.95em; }
+    .prose a { color: var(--accent-light); }
+    .prose a:hover { color: var(--accent); }
+    .prose hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+    .prose ul, .prose ol { padding-left: 20px; margin-bottom: 10px; }
+    .prose li {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    .prose blockquote {
+      border-left: 3px solid var(--border);
+      padding-left: 14px;
+      margin: 10px 0;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .prose code, .prose pre {
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      background: #f0e8d8;
+      border-radius: 3px;
+      padding: 2px 5px;
+    }
+
+    /* ── Navigation bar ── */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      height: 48px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    .nav-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent-light);
+      color: var(--accent);
+      background: rgba(92,61,30,0.05);
+    }
+    .nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+    .page-select-wrap {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    .page-select {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      cursor: pointer;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+    }
+    .page-select:focus { outline: 1px solid var(--accent-light); }
+
+    /* ── Loading / error states ── */
+    .state-msg {
+      color: var(--text-muted);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      padding: 40px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">
+    Codex epistolaris Vitoldi &nbsp;<span>· 1376–1430 · Prochaska 1882</span>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="scan-panel">
+    <div class="scan-img-wrap" id="scan-wrap">
+      <div class="scan-fallback">
+        <p>Loading scan…</p>
+      </div>
+    </div>
+    <div class="scan-zoom-controls">
+      <button class="zoom-btn" id="zoom-out" onclick="zoomOut()" aria-label="Zoom out">−</button>
+      <button class="zoom-btn zoom-value" id="zoom-reset" onclick="resetZoom()" aria-label="Reset zoom">100%</button>
+      <button class="zoom-btn" id="zoom-in" onclick="zoomIn()" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+
+  <div class="trans-panel">
+    <div class="trans-content" id="trans-content">
+      <div class="state-msg">Loading…</div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" id="btn-prev" onclick="navigate(-1)">← Prev</button>
+      <div class="page-select-wrap">
+        <select class="page-select" id="page-select" onchange="goToPage(+this.value)"></select>
+      </div>
+      <button class="nav-btn" id="btn-next" onclick="navigate(+1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const POLONA_UUID = '2c22525d-275c-4d32-b51d-4151ae972652';
+
+const PAGES = [
+  { scan: 62, file: 'pages/page-062.md', label: 'Scan p. 62 · Book p. 1 · Entries I–IV (1379–1382)' },
+  { scan: 63, file: 'pages/page-063.md', label: 'Scan p. 63 · Book pp. 2–3 · Entries V–X (1382–1383)' },
+  { scan: 64, file: 'pages/page-064.md', label: 'Scan p. 64 · Book pp. 4–5 · Entries XIII–XV (1384)' },
+  { scan: 65, file: 'pages/page-065.md', label: 'Scan p. 65 · Book pp. 6–7 · Entries XV–XX (1384–1385)' },
+  { scan: 66, file: 'pages/page-066.md', label: 'Scan p. 66 · Book pp. 8–9 · Entries XX–XXVII (1385–1386)' },
+  { scan: 67, file: 'pages/page-067.md', label: 'Scan p. 67 · Book pp. 10–11 · Entries XXVIII–XXXIII (1386–1387)' },
+  { scan: 68, file: 'pages/page-068.md', label: 'Scan p. 68 · Book pp. 12–13 · Entries XXXIII–XXXV (1387)' },
+  { scan: 69, file: 'pages/page-069.md', label: 'Scan p. 69 · Book pp. 14–15 · Entries XXXV–XLV (1387–1388)' },
+  { scan: 70, file: 'pages/page-070.md', label: 'Scan p. 70 · Book pp. 16–17 · Entries XLVI–LII (1388–1389)' },
+  { scan: 71, file: 'pages/page-071.md', label: 'Scan p. 71 · Book pp. 18–19 · Entries LIII–LXI (1389)' },
+  { scan: 72, file: 'pages/page-072.md', label: 'Scan p. 72 · Book pp. 20–21 · Entries LXII–LXV (1389–1390)' },
+  { scan: 73, file: 'pages/page-073.md', label: 'Scan p. 73 · Book pp. 22–23 · Entries LXV–LXVII (1390)' },
+  { scan: 74, file: 'pages/page-074.md', label: 'Scan p. 74 · Book pp. 24–25 · Entries LXVII–LXXI (1390)' },
+  { scan: 75, file: 'pages/page-075.md', label: 'Scan p. 75 · Book pp. 26–27 · Entries LXXI–LXXVIII (1390–1391)' },
+  { scan: 76, file: 'pages/page-076.md', label: 'Scan p. 76 · Book pp. 28–29 · Entries LXXVIII–XC (1391–1392)' },
+  { scan: 77, file: 'pages/page-077.md', label: 'Scan p. 77 · Book pp. 30–31 · Entries XCI–CI (1392–1393)' },
+  { scan: 78, file: 'pages/page-078.md', label: 'Scan p. 78 · Book pp. 32–33 · Entries CI (cont.)–CIV (1393)' },
+  { scan: 79, file: 'pages/page-079.md', label: 'Scan p. 79 · Book pp. 34–35 · Entries CV–CIX (1393–1394)' },
+];
+
+// ── State ──
+let currentIdx = parseInt(localStorage.getItem('codex-page') ?? '0', 10);
+let currentLang = localStorage.getItem('codex-lang') ?? 'en';
+let mdCache = {};
+let scanZoom = 1;
+let currentScanImg = null;
+let isScanPointerDown = false;
+let isScanDragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let dragStartPanX = 0;
+let dragStartPanY = 0;
+let scanPanX = 0;
+let scanPanY = 0;
+const DRAG_START_THRESHOLD = 4;
+const ZOOM_MIN = 1;
+const ZOOM_MAX = 2.6;
+const ZOOM_STEP = 0.2;
+
+function initPageFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const pageParam = params.get('page');
+  if (!pageParam) return;
+  const scan = Number(pageParam);
+  if (!Number.isInteger(scan)) return;
+  const idx = PAGES.findIndex(p => p.scan === scan);
+  if (idx >= 0) currentIdx = idx;
+}
+
+// Clamp index
+initPageFromUrl();
+if (currentIdx < 0 || currentIdx >= PAGES.length) currentIdx = 0;
+
+// ── Build page selector ──
+const sel = document.getElementById('page-select');
+PAGES.forEach((p, i) => {
+  const opt = document.createElement('option');
+  opt.value = i;
+  opt.textContent = p.label;
+  sel.appendChild(opt);
+});
+
+// ── Language filter ──
+function filterByLanguage(markdown, lang) {
+  const lines = markdown.split('\n');
+  const result = [];
+  let showSection = true;
+
+  for (const line of lines) {
+    if (line.startsWith('### ')) {
+      const h = line.toLowerCase();
+      if (h.includes('english'))  showSection = (lang === 'en');
+      else if (h.includes('russian')) showSection = (lang === 'ru');
+      else showSection = true; // Original / headings always shown
+    }
+    if (showSection) result.push(line);
+  }
+  return result.join('\n');
+}
+
+// ── Strip the top H1 (redundant in viewer context) ──
+function prepareMarkdown(raw) {
+  return raw.replace(/^#\s[^\n]+\n/, '').replace(/^\n+/, '');
+}
+
+function updateZoomUI() {
+  const hasImage = Boolean(currentScanImg);
+  const wrap = document.getElementById('scan-wrap');
+  const canDrag = hasImage && scanZoom > 1;
+  wrap.classList.toggle('zoomable', canDrag && !isScanDragging);
+  wrap.classList.toggle('zoom-dragging', canDrag && isScanDragging);
+  document.getElementById('zoom-out').disabled = !hasImage || (scanZoom <= ZOOM_MIN);
+  document.getElementById('zoom-in').disabled = !hasImage || (scanZoom >= ZOOM_MAX);
+  document.getElementById('zoom-reset').disabled = !hasImage;
+  document.getElementById('zoom-reset').textContent = `${Math.round(scanZoom * 100)}%`;
+}
+
+function applyZoom(_oldZoom = scanZoom, _anchorPoint = null) {
+  if (!currentScanImg) return;
+  currentScanImg.style.transform = `translate(${scanPanX}px, ${scanPanY}px) scale(${scanZoom})`;
+  currentScanImg.style.transformOrigin = 'center center';
+  updateZoomUI();
+}
+
+function setZoom(nextZoom, anchorPoint = null) {
+  const prevZoom = scanZoom;
+  const clamped = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, nextZoom));
+  scanZoom = Math.round(clamped * 100) / 100;
+  applyZoom(prevZoom, anchorPoint);
+}
+
+function zoomIn() {
+  setZoom(scanZoom + ZOOM_STEP);
+}
+
+function zoomOut() {
+  setZoom(scanZoom - ZOOM_STEP);
+}
+
+function resetZoom() {
+  scanPanX = 0;
+  scanPanY = 0;
+  setZoom(1);
+}
+
+function onScanWheel(e) {
+  if (!currentScanImg) return;
+  e.preventDefault();
+  const direction = e.deltaY < 0 ? 1 : -1;
+  setZoom(scanZoom + (direction * ZOOM_STEP), { x: e.clientX, y: e.clientY });
+}
+
+function onScanMouseDown(e) {
+  if (e.button !== 0) return;
+  if (!currentScanImg || scanZoom <= 1) return;
+  e.preventDefault();
+  isScanPointerDown = true;
+  isScanDragging = false;
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+  dragStartPanX = scanPanX;
+  dragStartPanY = scanPanY;
+  updateZoomUI();
+}
+
+function onScanMouseMove(e) {
+  if (!isScanPointerDown) return;
+  const dx = e.clientX - dragStartX;
+  const dy = e.clientY - dragStartY;
+  if (!isScanDragging) {
+    if (Math.hypot(dx, dy) < DRAG_START_THRESHOLD) return;
+    isScanDragging = true;
+    updateZoomUI();
+  }
+  scanPanX = dragStartPanX + dx;
+  scanPanY = dragStartPanY + dy;
+  applyZoom();
+}
+
+function onScanMouseUp() {
+  if (!isScanPointerDown && !isScanDragging) return;
+  isScanPointerDown = false;
+  isScanDragging = false;
+  updateZoomUI();
+}
+
+function bindScanInteractions() {
+  const wrap = document.getElementById('scan-wrap');
+  wrap.addEventListener('wheel', onScanWheel, { passive: false });
+  wrap.addEventListener('mousedown', onScanMouseDown);
+  window.addEventListener('mousemove', onScanMouseMove);
+  window.addEventListener('mouseup', onScanMouseUp);
+}
+
+// ── Render scan ──
+function renderScan(page) {
+  const wrap = document.getElementById('scan-wrap');
+  const scanN = page.scan;
+  const localUrl = `scans/page-${String(scanN).padStart(3, '0')}.jpg`;
+  const polUrl  = `https://polona.pl/item-view/${POLONA_UUID}?page=${scanN}`;
+
+  wrap.innerHTML = '';
+  currentScanImg = null;
+  resetZoom();
+  const img = document.createElement('img');
+  img.alt = `Scan page ${scanN}`;
+  img.src = localUrl;
+  currentScanImg = img;
+  applyZoom();
+  img.onerror = () => {
+    currentScanImg = null;
+    updateZoomUI();
+    wrap.innerHTML = `
+      <div class="scan-fallback">
+        <p>The local scan image is missing.<br>Open it on Polona.pl to view.</p>
+        <a class="scan-link-btn" href="${polUrl}" target="_blank" rel="noreferrer">
+          View on Polona ↗
+        </a>
+      </div>`;
+  };
+  wrap.appendChild(img);
+}
+
+// ── Render translation ──
+async function renderTranslation(page, lang) {
+  const el = document.getElementById('trans-content');
+  el.innerHTML = '<div class="state-msg">Loading…</div>';
+
+  let raw = mdCache[page.file];
+  if (!raw) {
+    try {
+      const resp = await fetch(page.file);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      raw = await resp.text();
+      mdCache[page.file] = raw;
+    } catch (e) {
+      el.innerHTML = `<div class="state-msg">Could not load ${page.file}.<br>${e.message}</div>`;
+      return;
+    }
+  }
+
+  const filtered = filterByLanguage(prepareMarkdown(raw), lang);
+  const html = marked.parse(filtered);
+
+  el.innerHTML = `
+    <div class="page-label">${page.label}</div>
+    <div class="prose">${html}</div>
+  `;
+  el.scrollTop = 0;
+}
+
+// ── Full render ──
+function render() {
+  const page = PAGES[currentIdx];
+
+  // Persist
+  localStorage.setItem('codex-page', currentIdx);
+  localStorage.setItem('codex-lang', currentLang);
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('page', String(page.scan));
+    history.replaceState(null, '', url);
+  } catch (_) {}
+
+  // Controls
+  sel.value = currentIdx;
+  document.getElementById('btn-prev').disabled = (currentIdx === 0);
+  document.getElementById('btn-next').disabled = (currentIdx === PAGES.length - 1);
+
+  // Language buttons
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === currentLang);
+  });
+
+  renderScan(page);
+  renderTranslation(page, currentLang);
+}
+
+// ── Controls ──
+function navigate(delta) {
+  const next = currentIdx + delta;
+  if (next < 0 || next >= PAGES.length) return;
+  currentIdx = next;
+  render();
+}
+
+function goToPage(idx) {
+  if (idx < 0 || idx >= PAGES.length) return;
+  currentIdx = idx;
+  render();
+}
+
+function setLang(lang) {
+  if (lang === currentLang) return;
+  currentLang = lang;
+  render();
+}
+
+// ── Keyboard navigation ──
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === 'ArrowLeft')  navigate(-1);
+  if (e.key === 'ArrowRight') navigate(+1);
+});
+
+// ── Init ──
+bindScanInteractions();
+updateZoomUI();
+render();
+</script>
+</body>
+</html>
