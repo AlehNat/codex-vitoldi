@@ -38,6 +38,46 @@
 
 ## LXVIII
 
+```mailmeta
+{
+  "entry_id": "LXVIII",
+  "source": {
+    "place": {
+      "pl": "Królewcu",
+      "en": "Königsberg",
+      "ru": "Кёнигсберге"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "26 maja 1390",
+    "iso": "1390-05-26",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXVIII. W Królewcu 26 maja 1390.**
@@ -78,6 +118,46 @@ Be it known to all who see, hear, or read this letter, that we have agreed with 
 
 ## LXIX
 
+```mailmeta
+{
+  "entry_id": "LXIX",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1390",
+    "iso": null,
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "low"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXIX. S. L. et D. [maj—października 1390].**
@@ -105,6 +185,46 @@ Vytautas accuses King Jagiello and Prince Skirgaila.
 ---
 
 ## LXX
+
+```mailmeta
+{
+  "entry_id": "LXX",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": "Witołd"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "27 czerwca 1390",
+    "iso": "1390-06-27",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

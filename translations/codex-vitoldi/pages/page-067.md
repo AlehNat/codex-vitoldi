@@ -6,6 +6,46 @@
 
 ## XXVIII
 
+```mailmeta
+{
+  "entry_id": "XXVIII",
+  "source": {
+    "place": {
+      "pl": "Wilnie",
+      "en": "Vilnius",
+      "ru": "Вильне"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "17 września 1386",
+    "iso": "1386-09-17",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXVIII. W Wilnie 17 września 1386.**
@@ -33,6 +73,46 @@ George Svyatoslavovich, duke of Smolensk, concludes an alliance with King Włady
 ---
 
 ## XXIX
+
+```mailmeta
+{
+  "entry_id": "XXIX",
+  "source": {
+    "place": {
+      "pl": "Łucku",
+      "en": "Lutsk",
+      "ru": "Луцке"
+    },
+    "actor": "Dymitr Korybut, książę Litewski"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "23 października 1386",
+    "iso": "1386-10-23",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -74,6 +154,46 @@ We, Demetrius alias Korybut, duke of Lithuania, lord and heir of Novgorod, make 
 
 ## XXX
 
+```mailmeta
+{
+  "entry_id": "XXX",
+  "source": {
+    "place": {
+      "pl": "Łucku",
+      "en": "Lutsk",
+      "ru": "Луцке"
+    },
+    "actor": "Wasili, kniaź Piński"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "27 października 1386",
+    "iso": "1386-10-27",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXX. W Łucku 27 października 1386.**
@@ -114,6 +234,46 @@ We, Vasily, duke of Pinsk, make known to all who will have notice of this letter
 
 ## XXXI
 
+```mailmeta
+{
+  "entry_id": "XXXI",
+  "source": {
+    "place": {
+      "pl": "Łucku",
+      "en": "Lutsk",
+      "ru": "Луцке"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "4 listopada 1386",
+    "iso": "1386-11-04",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXXI. W Łucku 4 listopada 1386.**
@@ -142,6 +302,46 @@ Władysław Jagiello, king of Poland, and Grand Duke Vytautas grant Theodore Dan
 
 ## XXXII
 
+```mailmeta
+{
+  "entry_id": "XXXII",
+  "source": {
+    "place": {
+      "pl": "łowach Skonstorskich",
+      "en": "the Skonstor hunt",
+      "ru": "ловах Скойстерских"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "28 kwietnia 1387",
+    "iso": "1387-04-28",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXXII. Na łowach Skonstorskich 28 kwietnia 1387.**
@@ -169,6 +369,46 @@ Władysław Jagiello grants Skirgaila Polotsk and extensive estates in Lithuania
 ---
 
 ## XXXIII
+
+```mailmeta
+{
+  "entry_id": "XXXIII",
+  "source": {
+    "place": {
+      "pl": "Lidze",
+      "en": "Lida",
+      "ru": "Лиде"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "18 czerwca 1387",
+    "iso": "1387-06-18",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

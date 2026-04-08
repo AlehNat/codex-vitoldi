@@ -8,6 +8,46 @@ Library stamp: BIBLIOTEKA ORDYNACJI KRASIŃSKICH
 
 ## I
 
+```mailmeta
+{
+  "entry_id": "I",
+  "source": {
+    "place": {
+      "pl": "Trokach",
+      "en": "Trakai",
+      "ru": "Троках"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "29 września 1379",
+    "iso": "1379-09-29",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **I. W Trokach 29 września 1379.**
@@ -35,6 +75,46 @@ Jagiello, supreme duke of Lithuania, Kestutis, duke of Trakai, princes Lingwen a
 ---
 
 ## II
+
+```mailmeta
+{
+  "entry_id": "II",
+  "source": {
+    "place": {
+      "pl": "Nowych Trokach",
+      "en": "New Trakai",
+      "ru": "Новых Троках"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "26 stycznia 1380",
+    "iso": "1380-01-26",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -64,6 +144,46 @@ Alexander alias Vytautas, duke of Lithuania, grants the village of Szereszowo in
 
 ## III
 
+```mailmeta
+{
+  "entry_id": "III",
+  "source": {
+    "place": {
+      "pl": "polach Daudiszek (!",
+      "en": "the fields of Daudiszki (!",
+      "ru": "полях Даудишек (!"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1 czerwca 1380",
+    "iso": "1380-06-01",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **III. Na polach Daudiszek (!) 1 czerwca 1380.**
@@ -91,6 +211,46 @@ Jagiello, supreme king of Lithuania, concludes an alliance with Winrich von Knip
 ---
 
 ## IV
+
+```mailmeta
+{
+  "entry_id": "IV",
+  "source": {
+    "place": {
+      "pl": "wyspie Dubisie",
+      "en": "the island of Dubisa",
+      "ru": "острове Дубиса"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1 listopada 1382",
+    "iso": "1382-11-01",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

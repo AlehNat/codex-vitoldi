@@ -32,6 +32,46 @@
 
 ## LXXIX
 
+```mailmeta
+{
+  "entry_id": "LXXIX",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "Arcykomtur zakonu"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "14 lutego [1391]",
+    "iso": "1391-02-14",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXXIX. S. L. et D. 14 lutego [1391].**
@@ -59,6 +99,46 @@ The Grand Commander of the Order informs Prince Ziemowit of Mazovia that the Ord
 ---
 
 ## LXXX
+
+```mailmeta
+{
+  "entry_id": "LXXX",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "osobistego zjechania się i zawarcia pokoju"
+  },
+  "date": {
+    "text": "8 kwietnia 1391",
+    "iso": "1391-04-08",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -88,6 +168,46 @@ The Order's plenipotentiaries agree with King Jagiello's plenipotentiaries on a 
 
 ## LXXXI
 
+```mailmeta
+{
+  "entry_id": "LXXXI",
+  "source": {
+    "place": {
+      "pl": "Toruniu",
+      "en": "Toruń",
+      "ru": "Торуне"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "7 maja 1391",
+    "iso": "1391-05-07",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXXXI. W Toruniu 7 maja 1391.**
@@ -115,6 +235,46 @@ Prince Władysław of Opole confirms that he has pledged Złotoria with its appu
 ---
 
 ## LXXXII
+
+```mailmeta
+{
+  "entry_id": "LXXXII",
+  "source": {
+    "place": {
+      "pl": "Toruniu",
+      "en": "Toruń",
+      "ru": "Торуне"
+    },
+    "actor": "W. mistrz potwierdza zastaw Złotoryi uczyniony przez księcia Władysława Opolczyka"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "7 maja 1391",
+    "iso": "1391-05-07",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -144,6 +304,46 @@ The Grand Master confirms the pledge of Złotoria made by Prince Władysław of 
 
 ## LXXXIII
 
+```mailmeta
+{
+  "entry_id": "LXXXIII",
+  "source": {
+    "place": {
+      "pl": "Toruniu",
+      "en": "Toruń",
+      "ru": "Торуне"
+    },
+    "actor": "Ks. Władysław Opolczyk"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "7 maja 1391",
+    "iso": "1391-05-07",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXXXIII. W Toruniu 7 maja 1391.**
@@ -171,6 +371,46 @@ Prince Władysław of Opole promises that should he wish to redeem the castle of
 ---
 
 ## LXXXIV
+
+```mailmeta
+{
+  "entry_id": "LXXXIV",
+  "source": {
+    "place": {
+      "pl": "Toruniu",
+      "en": "Toruń",
+      "ru": "Торуне"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "7 maja 1391",
+    "iso": "1391-05-07",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -204,6 +444,46 @@ Prince Władysław of Opole confirms a loan of 320 kopa of Bohemian groschen inc
 
 ## LXXXV
 
+```mailmeta
+{
+  "entry_id": "LXXXV",
+  "source": {
+    "place": {
+      "pl": "Wieluniu",
+      "en": "Wieluń",
+      "ru": "Велюне"
+    },
+    "actor": "Księżna Oka, żona Władysława Opolczyka"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "niego żadnych pretensyj aż do wykupu"
+  },
+  "date": {
+    "text": "16 maja 1391",
+    "iso": "1391-05-16",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXXXV. W Wieluniu 16 maja 1391.**
@@ -231,6 +511,46 @@ Duchess Ofka, wife of Władysław of Opole, declares that she has willingly cons
 ---
 
 ## LXXXVI
+
+```mailmeta
+{
+  "entry_id": "LXXXVI",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "27 maja 1391",
+    "iso": "1391-05-27",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -260,6 +580,46 @@ Plenipotentiaries of King Jagiello of Poland ratify the agreement with the Order
 
 ## LXXXVII
 
+```mailmeta
+{
+  "entry_id": "LXXXVII",
+  "source": {
+    "place": {
+      "pl": "Toruniu",
+      "en": "Toruń",
+      "ru": "Торуне"
+    },
+    "actor": "Kanclerz ks. Władysława Opolczyka"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "3 czerwca 1391",
+    "iso": "1391-06-03",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXXXVII. W Toruniu 3 czerwca 1391.**
@@ -287,6 +647,46 @@ The chancellor of Prince Władysław of Opole certifies that he has received fro
 ---
 
 ## LXXXVIII
+
+```mailmeta
+{
+  "entry_id": "LXXXVIII",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "5 maja 1392",
+    "iso": "1392-05-05",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -316,6 +716,46 @@ The Order's account of negotiations concerning the purchase of Dobrzyń and Kuja
 
 ## LXXXIX
 
+```mailmeta
+{
+  "entry_id": "LXXXIX",
+  "source": {
+    "place": {
+      "pl": "Piotrkowie",
+      "en": "Piotrków",
+      "ru": "Пётркове"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "nich Andrzeja Laskarego"
+  },
+  "date": {
+    "text": "8 maja 1392",
+    "iso": "1392-05-08",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXXXIX. W Piotrkowie 8 maja 1392.**
@@ -343,6 +783,46 @@ The lords and prelates of the kingdom of Poland declare to the Grand Master and 
 ---
 
 ## XC
+
+```mailmeta
+{
+  "entry_id": "XC",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "30 sierpnia 1392]",
+    "iso": "1392-08-30",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

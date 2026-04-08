@@ -6,6 +6,46 @@
 
 ## LIII
 
+```mailmeta
+{
+  "entry_id": "LIII",
+  "source": {
+    "place": {
+      "pl": "Lublinie",
+      "en": "Lublin",
+      "ru": "Люблине"
+    },
+    "actor": "Alexander Witołd, książę Grodzieński i Brzeski"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "29 maja 1389",
+    "iso": "1389-05-29",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LIII. W Lublinie 29 maja 1389.**
@@ -52,6 +92,46 @@ We, Alexander alias Vytautas, by God's grace duke of Grodno, Brest, etc., make k
 
 ## LIV
 
+```mailmeta
+{
+  "entry_id": "LIV",
+  "source": {
+    "place": {
+      "pl": "Chmielinach",
+      "en": "Chmieliny",
+      "ru": "Хмелинах"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "5 czerwca 1389",
+    "iso": "1389-06-05",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LIV. W Chmielinach 5 czerwca 1389.**
@@ -79,6 +159,46 @@ Plenipotentiaries of King Jagiello — Skirgaila of Lithuania, Janusz and Ziemow
 ---
 
 ## LV
+
+```mailmeta
+{
+  "entry_id": "LV",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1389",
+    "iso": null,
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "low"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -108,6 +228,46 @@ The Order's account of the congress of its plenipotentiaries with those of King 
 
 ## LVI
 
+```mailmeta
+{
+  "entry_id": "LVI",
+  "source": {
+    "place": {
+      "pl": "Hammersteinie",
+      "en": "Hammerstein",
+      "ru": "Хаммерштейне"
+    },
+    "actor": "W. mistrz"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "27 lipca [1389]",
+    "iso": "1389-07-27",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LVI. W Hammersteinie 27 lipca [1389].**
@@ -135,6 +295,46 @@ The Grand Master replies to Prince Skirgaila's proposal that he cannot meet with
 ---
 
 ## LVII
+
+```mailmeta
+{
+  "entry_id": "LVII",
+  "source": {
+    "place": {
+      "pl": "Brodnicy",
+      "en": "Brodnica",
+      "ru": "Бродница"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "księcia Skirgiełły: iż nie mógł wprawdzie zgodzić się na proponowany przez księcia zjazd"
+  },
+  "date": {
+    "text": "29 sierpnia [1389]",
+    "iso": "1389-08-29",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -164,6 +364,46 @@ The Grand Master to Prince Skirgaila: that he could not indeed agree to the cong
 
 ## LVIII
 
+```mailmeta
+{
+  "entry_id": "LVIII",
+  "source": {
+    "place": {
+      "pl": "Brodnicy",
+      "en": "Brodnica",
+      "ru": "Бродница"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "31 sierpnia [1389]",
+    "iso": "1389-08-31",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LVIII. W Brodnicy 31 sierpnia [1389].**
@@ -191,6 +431,46 @@ The Grand Master sends Prince Skirgaila a safe-conduct for the congress arranged
 ---
 
 ## LIX
+
+```mailmeta
+{
+  "entry_id": "LIX",
+  "source": {
+    "place": {
+      "pl": "Pradze",
+      "en": "Prague",
+      "ru": "Праге"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "21 września 1389",
+    "iso": "1389-09-21",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -220,6 +500,46 @@ Wenceslas, King of the Romans and of Bohemia, demands of King Jagiello that he s
 
 ## LX
 
+```mailmeta
+{
+  "entry_id": "LX",
+  "source": {
+    "place": {
+      "pl": "Pradze",
+      "en": "Prague",
+      "ru": "Праге"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "21 września 1389",
+    "iso": "1389-09-21",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LX. W Pradze 21 września 1389.**
@@ -247,6 +567,46 @@ Wenceslas, King of the Romans and of Bohemia, informs the Grand Master that he h
 ---
 
 ## LXI
+
+```mailmeta
+{
+  "entry_id": "LXI",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "tego"
+  },
+  "date": {
+    "text": "31 października 1389",
+    "iso": "1389-10-31",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

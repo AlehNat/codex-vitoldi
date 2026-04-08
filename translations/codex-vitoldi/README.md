@@ -26,6 +26,49 @@ Each file contains:
 3. English translation
 4. Russian translation
 
+## Mail Metadata Source Of Truth
+
+Each entry section (`## I`, `## II`, etc.) now includes a strict JSON block in
+the markdown that should be treated as editable source of truth for mapping:
+
+```mailmeta
+{
+  "entry_id": "VII",
+  "source": {
+    "place": { "pl": "Wilnie", "en": "Vilnius", "ru": "Вильне" },
+    "actor": "Jagiełło"
+  },
+  "destination": {
+    "place": { "pl": null, "en": null, "ru": null },
+    "actor": "w. mistrz zakonu"
+  },
+  "date": {
+    "text": "6 stycznia [1383]",
+    "iso": "1383-01-06",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
+Rules:
+- Keep valid JSON (double quotes, no trailing commas).
+- Keep one `mailmeta` block per entry section.
+- Keep `source.place` and `destination.place` as multilingual objects with keys `pl`, `en`, `ru`.
+- Manual corrections are expected (`generated: true` + `review_needed: true`).
+
 ## Local scan download
 
 Use the helper script to download images locally from Polona:

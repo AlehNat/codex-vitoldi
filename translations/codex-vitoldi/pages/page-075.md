@@ -32,6 +32,46 @@
 
 ## LXXII
 
+```mailmeta
+{
+  "entry_id": "LXXII",
+  "source": {
+    "place": {
+      "pl": "Elblągu",
+      "en": "Elbląg",
+      "ru": "Эльблонге"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "10 sierpnia [1390]",
+    "iso": "1390-08-10",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXXII. W Elblągu 10 sierpnia [1390].**
@@ -74,6 +114,46 @@ Honourable, most mighty, dear lord! As you have written to us in your letter, an
 
 ## LXXIII
 
+```mailmeta
+{
+  "entry_id": "LXXIII",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "króla Jagiełły"
+  },
+  "date": {
+    "text": "1390",
+    "iso": null,
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "low"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXXIII. S. L. et D. [wrzesień 1390].**
@@ -101,6 +181,46 @@ The Order's lieutenant reports to the King of the Romans on the course of the Li
 ---
 
 ## LXXIV
+
+```mailmeta
+{
+  "entry_id": "LXXIV",
+  "source": {
+    "place": {
+      "pl": "Iławie",
+      "en": "Iława",
+      "ru": "Илаве"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "ks"
+  },
+  "date": {
+    "text": "24 października [1390]",
+    "iso": "1390-10-24",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -130,6 +250,46 @@ The Grand Master to Prince [Janusz] of Mazovia: that although the prince, togeth
 
 ## LXXV
 
+```mailmeta
+{
+  "entry_id": "LXXV",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": "Starszyzna zakonu"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "6 grudnia 1390",
+    "iso": "1390-12-06",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXXV. W Marienburgu 6 grudnia 1390.**
@@ -158,6 +318,46 @@ The Order's leadership replies to Władysław of Opole that the reason they are 
 
 ## LXXVI
 
+```mailmeta
+{
+  "entry_id": "LXXVI",
+  "source": {
+    "place": {
+      "pl": "Benowie",
+      "en": "Benow",
+      "ru": "Бенове"
+    },
+    "actor": "Namiestnik zakonu w otwartym liście oskarża króla Polski Jagiełłą, ostrzega przed jego niesłusznemi oskarżeniami zakonu i"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "8 grudnia [1390]",
+    "iso": "1390-12-08",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXXVI. W Benowie 8 grudnia [1390].**
@@ -185,6 +385,46 @@ The Order's lieutenant accuses King Jagiello of Poland in an open letter, warns 
 ---
 
 ## LXXVII
+
+```mailmeta
+{
+  "entry_id": "LXXVII",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": "Zakon"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "Polsk"
+  },
+  "date": {
+    "text": "10 stycznia [1391]",
+    "iso": "1391-01-10",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

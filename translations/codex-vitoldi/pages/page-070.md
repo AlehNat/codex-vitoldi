@@ -6,6 +6,46 @@
 
 ## XLVI
 
+```mailmeta
+{
+  "entry_id": "XLVI",
+  "source": {
+    "place": {
+      "pl": "Tapiewie",
+      "en": "Tapiau",
+      "ru": "Тапиау"
+    },
+    "actor": "W. mistrz zakonu Konrad Zolner"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "dwu tygodni po zjeździe dotrzymać"
+  },
+  "date": {
+    "text": "4 listopada 1388",
+    "iso": "1388-11-04",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XLVI. W Tapiewie 4 listopada 1388.**
@@ -52,6 +92,46 @@ We, Brother Konrad Zöllner von Rotenstein, Master General of the Order of the B
 
 ## XLVII
 
+```mailmeta
+{
+  "entry_id": "XLVII",
+  "source": {
+    "place": {
+      "pl": "Kowna",
+      "en": "Kaunas",
+      "ru": "Ковно"
+    },
+    "actor": "Skirgiełło książę Litewski, dziedzic na Trokach i Połocku"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "12 listopada 1388",
+    "iso": "1388-11-12",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XLVII. Około Kowna 12 listopada 1388.**
@@ -79,6 +159,46 @@ Skirgaila, duke of Lithuania, heir to Trakai and Polotsk, promises to attend the
 ---
 
 ## XLVIII
+
+```mailmeta
+{
+  "entry_id": "XLVIII",
+  "source": {
+    "place": {
+      "pl": "Mołodecznie",
+      "en": "Molodechno",
+      "ru": "Молодечне"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "15 grudnia 1388",
+    "iso": "1388-12-15",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -108,6 +228,46 @@ Dmytro Olherdovych swears loyalty to the king, queen, and Polish crown, promisin
 
 ## XLIX
 
+```mailmeta
+{
+  "entry_id": "XLIX",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "21 stycznia 1389",
+    "iso": "1389-01-21",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XLIX. W Marienburgu 21 stycznia 1389.**
@@ -136,6 +296,46 @@ The Grand Master of the Order reports to Queen Margaret on Vytautas's treacherou
 
 ## L
 
+```mailmeta
+{
+  "entry_id": "L",
+  "source": {
+    "place": {
+      "pl": "Działdowie",
+      "en": "Działdowo",
+      "ru": "Дзялдово"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "odpowiedzialności poddanych swych"
+  },
+  "date": {
+    "text": "21 marca 1389",
+    "iso": "1389-03-21",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **L. W Działdowie 21 marca 1389.**
@@ -163,6 +363,46 @@ Janusz, duke of Mazovia, confirms an agreement concluded with the Grand Master o
 ---
 
 ## LI
+
+```mailmeta
+{
+  "entry_id": "LI",
+  "source": {
+    "place": {
+      "pl": "Sandomierzu",
+      "en": "Sandomierz",
+      "ru": "Сандомире"
+    },
+    "actor": "Simeon Lingwenis"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "25 kwietnia 1389",
+    "iso": "1389-04-25",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -204,6 +444,46 @@ We, Semon, duke alias Lingvenis, make known to all to whom it is expedient who w
 
 ## LII
 
+```mailmeta
+{
+  "entry_id": "LII",
+  "source": {
+    "place": {
+      "pl": "Niepołomicach",
+      "en": "Niepołomice",
+      "ru": "Непломице"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "14 maja 1389",
+    "iso": "1389-05-14",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LII. W Niepołomicach 14 maja 1389.**
@@ -227,4 +507,3 @@ Plenipotentiaries of King Jagiello — Polish and Lithuanian — arrange a congr
 Уполномоченные короля Ягайло — польские и литовские — договариваются о съезде с уполномоченными великого магистра, имеющем состояться 6 июня в Низдборке, и об обычном двухнедельном перемирии на время съезда.
 
 *В совр. рецессе этого съезда у Voigt, Cod. dipl. Pr. IV, стр. 87–89.*
-

@@ -44,6 +44,46 @@ Transumpt na wielkim arkuszu serpentynowym w archiwum N. Z. w Królewcu Szuflada
 
 ## CII
 
+```mailmeta
+{
+  "entry_id": "CII",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "Sprawozdanie zakonu ze zjazdu z Polakami, odbytego w Toruniu. Pełnomocnicy polscy: arcybiskup Gnieźnieński, Bartosz z Wisemburga, Spytko wojewoda Krakowski, Mikołaj marszałek królestwa i Piotr doktor prawa. Ze strony zakonu: arcykomtur, wielki szpitalnik, tudzież komturowie Toruński, Gdański, Engelbork i Golubski. Polacy żądają dnia pierwszego usprawiedliwienia ze strony zakonu z powodu, że mistrz oczernił króla akoby dla tego przyjął koronę polską, aby mógł Litwę i Ruś zapomagać bronią. Na to odpowiadają Krzyżacy, iż nie w tym celu zjazd oznaczono, że takie żądanie nie należy do traktatów — i na tem spędzi pierwszy dzień traktatów. Na drugi dzień występują Krzyżacy, oświadczając pełnomocnikom polskim: Kiedy mówicie, że Litwin dobrzy są chrześcianie, niechaj oddadzą nam w niewolę pobranych ludzi zakonu — i ubezpieczcie ich tak dając nam rękojmię pewną, aby się to stało podobnie jak za Mindowego czasów, który biskupstwo Wileńskie fundował a potem stał się apostatą. W końcu żądają, aby ich Polacy pozostawili przy prawach, które ma zakon do Litwy. Polacy o tem i mówić nie chcą. Następnego dnia prosi król mistrza, aby trzech pełnomocników wysłał na miejsce będąc w połowie drogi do Raciąga — sam zaś wysłał na to miejsce: Świdrygielle, Sędziwoja, Spytka i Bartosza. Świdrygieło"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "traktatów — i na tem spędzi pierwszy dzień traktatów"
+  },
+  "date": {
+    "text": "19—21 kwietnia 1393]",
+    "iso": null,
+    "start": "1393-04-19",
+    "end": "1393-04-21"
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **CII. S. L. et D. [19—21 kwietnia 1393].**
@@ -74,6 +114,46 @@ Report of the Order on the assembly with the Poles, held at Toruń. Polish pleni
 
 ## CIII
 
+```mailmeta
+{
+  "entry_id": "CIII",
+  "source": {
+    "place": {
+      "pl": "Sanoku",
+      "en": "Sanok",
+      "ru": "Саноке"
+    },
+    "actor": "Król Jagiełło"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "siebie w odwiedziny"
+  },
+  "date": {
+    "text": "28 kwietnia 1393",
+    "iso": "1393-04-28",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **CIII. W Sanoku 28 kwietnia 1393.**
@@ -103,6 +183,46 @@ King Jagiello replies to (Jan) the Archbishop of Riga, expressing sympathy for t
 ---
 
 ## CIV
+
+```mailmeta
+{
+  "entry_id": "CIV",
+  "source": {
+    "place": {
+      "pl": "Perejasławiu",
+      "en": "Pereyaslav",
+      "ru": "Переяславле"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1 maja 1393",
+    "iso": "1393-05-01",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

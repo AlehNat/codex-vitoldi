@@ -6,6 +6,46 @@
 
 ## LXII
 
+```mailmeta
+{
+  "entry_id": "LXII",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": "W. mistrz do Ziemowita, ks. Mazowiec.: Że gdy omówiony na św. Marcin zjazd ied ze Skirgiełłą nie przyszedł do skutku (król bowiem Polski napisał do was, że ten termin niedogodny z powodu niebezpiecznych dróg i że miasto (Działdów) na zjazd za dalekie)"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "Ziemowita"
+  },
+  "date": {
+    "text": "16 listopada [1389]",
+    "iso": "1389-11-16",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXII. W Marienburgu 16 listopada [1389].**
@@ -33,6 +73,46 @@ The Grand Master to Ziemowit, prince of Mazovia: Since the congress with Skirgai
 ---
 
 ## LXIII
+
+```mailmeta
+{
+  "entry_id": "LXIII",
+  "source": {
+    "place": {
+      "pl": "Elkiem",
+      "en": "Ełk",
+      "ru": "Элком"
+    },
+    "actor": "Witołd, książę Łucki i Grodzieński"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "19 stycznia 1390",
+    "iso": "1390-01-19",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -73,6 +153,46 @@ We, Vytautas, by God's grace duke of Lutsk and of Grodno, publicly acknowledge i
 ---
 
 ## LXIV
+
+```mailmeta
+{
+  "entry_id": "LXIV",
+  "source": {
+    "place": {
+      "pl": "Elkiem",
+      "en": "Ełk",
+      "ru": "Элком"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "w. mistrzowi Konradowi Zolnerowi"
+  },
+  "date": {
+    "text": "19 stycznia 1390",
+    "iso": "1390-01-19",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

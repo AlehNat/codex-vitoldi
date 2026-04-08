@@ -38,6 +38,46 @@
 
 ## XXXVI
 
+```mailmeta
+{
+  "entry_id": "XXXVI",
+  "source": {
+    "place": {
+      "pl": "Perugji",
+      "en": "Perugia",
+      "ru": "Перудже"
+    },
+    "actor": "Papież Urban VI. wyraża Janowi i Ziemowitowi, książętom Mazowieckim, radość z powodu przyjęcia chrztu św. przez Jagiełłę i"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "30 grudnia 1387",
+    "iso": "1387-12-30",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXXVI. W Perugji 30 grudnia 1387.**
@@ -65,6 +105,46 @@ Pope Urban VI expresses to John and Ziemowit, princes of Mazovia, his joy at Jag
 ---
 
 ## XXXVII
+
+```mailmeta
+{
+  "entry_id": "XXXVII",
+  "source": {
+    "place": {
+      "pl": "Toruniu",
+      "en": "Toruń",
+      "ru": "Торуне"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "10 maja z wykluczeniem Żmudzi"
+  },
+  "date": {
+    "text": "30 stycznia 1388",
+    "iso": "1388-01-30",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -94,6 +174,46 @@ Polish and Grand Master's plenipotentiaries agree to a meeting between the king 
 
 ## XXXVIII
 
+```mailmeta
+{
+  "entry_id": "XXXVIII",
+  "source": {
+    "place": {
+      "pl": "Sadowe (?",
+      "en": "Sadowo (?",
+      "ru": "Садово (?"
+    },
+    "actor": "Książę Szymon Lingwen"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "31 stycznia 1388",
+    "iso": "1388-01-31",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXXVIII. Sadowe (?) 31 stycznia 1388.**
@@ -122,6 +242,46 @@ Prince Simon Lingwen pledges loyalty to the king, queen, and Polish crown.
 
 ## XXXIX
 
+```mailmeta
+{
+  "entry_id": "XXXIX",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "11—21 kwietnia 1388]",
+    "iso": null,
+    "start": "1388-04-11",
+    "end": "1388-04-21"
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXXIX. S. L. et D. [11—21 kwietnia 1388].**
@@ -149,6 +309,46 @@ Articles of accusation presented by the king of Poland to the Grand Master of th
 ---
 
 ## XL
+
+```mailmeta
+{
+  "entry_id": "XL",
+  "source": {
+    "place": {
+      "pl": "Kurzętowie",
+      "en": "Kurzętów",
+      "ru": "Куржетове"
+    },
+    "actor": "Alexander Wigunt, książę Kiernowski"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "3 maja 1388",
+    "iso": "1388-05-03",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -190,6 +390,46 @@ We, Alexander by God's grace alias Vigunt, duke of Kernov, make known to all to 
 
 ## XLI
 
+```mailmeta
+{
+  "entry_id": "XLI",
+  "source": {
+    "place": {
+      "pl": "Einsidlu",
+      "en": "Einsidl",
+      "ru": "Эйнзидле"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "7 maja 1388",
+    "iso": "1388-05-07",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XLI. W Einsidlu 7 maja 1388.**
@@ -217,6 +457,46 @@ The Grand Master accuses King Jagiello before the Pope.
 ---
 
 ## XLII
+
+```mailmeta
+{
+  "entry_id": "XLII",
+  "source": {
+    "place": {
+      "pl": "Łucku",
+      "en": "Lutsk",
+      "ru": "Луцке"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1 lipca 1388",
+    "iso": "1388-07-01",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -246,6 +526,46 @@ Vytautas, duke of Lithuania, heir to Grodno, Brest, Drohiczyn, Lutsk, and Volody
 
 ## XLIII
 
+```mailmeta
+{
+  "entry_id": "XLIII",
+  "source": {
+    "place": {
+      "pl": "Łucku",
+      "en": "Lutsk",
+      "ru": "Луцке"
+    },
+    "actor": "Włodzimierz, książę Kijowski"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "12 lipca 1388",
+    "iso": "1388-07-12",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XLIII. W Łucku 12 lipca 1388.**
@@ -274,6 +594,46 @@ Vladimir, duke of Kyiv, pledges loyalty to the king, queen, and Polish crown.
 
 ## XLIV
 
+```mailmeta
+{
+  "entry_id": "XLIV",
+  "source": {
+    "place": {
+      "pl": "Kamieńcu (brzeskim?",
+      "en": "Kamienets (Brest district?",
+      "ru": "Каменце (брестском?"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "24 lipca 1388",
+    "iso": "1388-07-24",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XLIV. W Kamieńcu (brzeskim?) 24 lipca 1388.**
@@ -301,6 +661,46 @@ Vytautas, duke of Brest, heir to Grodno etc., grants to the bishops of Vilna the
 ---
 
 ## XLV
+
+```mailmeta
+{
+  "entry_id": "XLV",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "10 sierpnia 1388",
+    "iso": "1388-08-10",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

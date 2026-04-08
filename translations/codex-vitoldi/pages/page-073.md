@@ -94,6 +94,46 @@ The Master and commanders of the Order know that the Lithuanians would perhaps w
 
 ## LXVI
 
+```mailmeta
+{
+  "entry_id": "LXVI",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": null,
+    "iso": null,
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "low"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **LXVI. S. L. po 23 maja bezpośrednio.**

@@ -25,6 +25,46 @@ iussimus. Datum in arce nostra Marienwerder ad Nergam. Anno domini 1384 die (sic
 
 ## XVI
 
+```mailmeta
+{
+  "entry_id": "XVI",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "7 lipca 1384",
+    "iso": "1384-07-07",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XVI. S. L. 7 lipca 1384.**
@@ -53,6 +93,46 @@ The Grand Master of the Order reports to the Pope and the College of Cardinals o
 
 ## XVII
 
+```mailmeta
+{
+  "entry_id": "XVII",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "23 sierpnia 1384",
+    "iso": "1384-08-23",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XVII. S. L. 23 sierpnia 1384.**
@@ -80,6 +160,46 @@ A grant by Vytautas, Grand Duke of Lithuania (sic), for the city of Trakai.
 ---
 
 ## XVIII
+
+```mailmeta
+{
+  "entry_id": "XVIII",
+  "source": {
+    "place": {
+      "pl": "Królewcu",
+      "en": "Konigsberg",
+      "ru": "Кёнигсберге"
+    },
+    "actor": "Wielki mistrz Konrad Zolner uwiadamia w. ks. Litwy Jagiełłę, iż zgadza się na żądany przezeń zjazd na Dobisie 28 maja odbyć się mający; zabezpiecza ze swej strony na ośm dni przed i ośm dni po zjeździe zawieszenie broni i"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "przysłania podobnegoż dokumentu"
+  },
+  "date": {
+    "text": "21 kwietnia 1385",
+    "iso": "1385-04-21",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -120,6 +240,46 @@ Brother Konrad Zollner von Rotenstein of the Order of the Blessed Mary of the Te
 ---
 
 ## XIX
+
+```mailmeta
+{
+  "entry_id": "XIX",
+  "source": {
+    "place": {
+      "pl": "Królewcu",
+      "en": "Konigsberg",
+      "ru": "Кёнигсберге"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "24 kwietnia 1385",
+    "iso": "1385-04-24",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

@@ -6,6 +6,46 @@
 
 ## CV
 
+```mailmeta
+{
+  "entry_id": "CV",
+  "source": {
+    "place": {
+      "pl": "Łucku",
+      "en": "Lutsk",
+      "ru": "Луцке"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "5 maja 1393",
+    "iso": "1393-05-05",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **CV. W Łucku 5 maja 1393.**
@@ -35,6 +75,46 @@ Vytautas, Grand Duke of Lithuania, grants Vasyl Kornachevsky the right to found 
 ---
 
 ## CVI
+
+```mailmeta
+{
+  "entry_id": "CVI",
+  "source": {
+    "place": {
+      "pl": "Mińsku",
+      "en": "Minsk",
+      "ru": "Минске"
+    },
+    "actor": "Rygajski mieszczanin Herman Dasberg"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "30 maja 1393",
+    "iso": "1393-05-30",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -77,6 +157,46 @@ To our gracious rightful duke and lord Skirgaila, we — Iwan Breenycz, Bogdan Z
 ---
 
 ## CVII
+
+```mailmeta
+{
+  "entry_id": "CVII",
+  "source": {
+    "place": {
+      "pl": "Twerze",
+      "en": "Tver",
+      "ru": "Твери"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "3 sierpnia 1393",
+    "iso": "1393-08-03",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -125,6 +245,46 @@ I, Grand Prince Boris Alexandrovich of Tver, have entered into friendship thus w
 ---
 
 ## CVIII
+
+```mailmeta
+{
+  "entry_id": "CVIII",
+  "source": {
+    "place": {
+      "pl": "Schintau",
+      "en": "Schintau",
+      "ru": "Шинтау"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "10 września 1393",
+    "iso": "1393-09-10",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

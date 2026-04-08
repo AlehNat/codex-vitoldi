@@ -38,6 +38,46 @@
 
 ## XXXIV
 
+```mailmeta
+{
+  "entry_id": "XXXIV",
+  "source": {
+    "place": {
+      "pl": "Curczen (?",
+      "en": "campo Curczen (?",
+      "ru": "лагере у Курцен (?"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "króła Władysława Jagiełły i w"
+  },
+  "date": {
+    "text": "9 lipca 1387",
+    "iso": "1387-07-09",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXXIV. In campo Curczen (?) 9 lipca 1387.**
@@ -77,6 +117,46 @@ We, Brother Robin de Elcz, Master of the Teutonic Order in Livonia, make known t
 ---
 
 ## XXXV
+
+```mailmeta
+{
+  "entry_id": "XXXV",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "11 sierpnia 1387",
+    "iso": "1387-08-11",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -119,4 +199,3 @@ We, Alexander alias Vytautas, by God's grace duke of Brest and Grodno (sic) ²) 
 *Ориг. на малом листе пергамента; внизу в трёх местах разрезы, сквозь которые были продеты пергаментные полоски; их ныне нет, равно как и печатей. Находится в библиотеке кн. Чарторыйских в Кракове. Dipl. Vol. I, N. 36. Копия 1840-х годов, найденная мной в I томе Актов исторических (Папки Нарушевича) в библиотеке Генерального штаба в Петербурге, не содержит ошибок, я-*
 
 *(рукописная заметка продолжается на следующей странице)*
-

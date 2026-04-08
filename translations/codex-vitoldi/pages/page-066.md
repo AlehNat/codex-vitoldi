@@ -38,6 +38,46 @@
 
 ## XXI
 
+```mailmeta
+{
+  "entry_id": "XXI",
+  "source": {
+    "place": {
+      "pl": "Krewie",
+      "en": "Krewa",
+      "ru": "Крево"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "14 sierpnia 1385",
+    "iso": "1385-08-14",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXI. W Krewie 14 sierpnia 1385.**
@@ -65,6 +105,46 @@ Jagiello, Grand Duke of Lithuania, together with Skirgaila, Korybut, Vytautas, a
 ---
 
 ## XXII
+
+```mailmeta
+{
+  "entry_id": "XXII",
+  "source": {
+    "place": {
+      "pl": "Nedritsen",
+      "en": "Nedritsen",
+      "ru": "Недришен"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "10 października 1385",
+    "iso": "1385-10-10",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -94,6 +174,46 @@ Andrew, king (sic) of Polotsk, bequeaths to the Livonian branch of the Order the
 
 ## XXIII
 
+```mailmeta
+{
+  "entry_id": "XXIII",
+  "source": {
+    "place": {
+      "pl": "Nedritsen",
+      "en": "Nedritsen",
+      "ru": "Недришен"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "10 października 1385",
+    "iso": "1385-10-10",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXIII. W Nedritsen 10 października 1385.**
@@ -121,6 +241,46 @@ Andrew, king of Polotsk, informs the Grand Master of the Order of the gift of hi
 ---
 
 ## XXIV
+
+```mailmeta
+{
+  "entry_id": "XXIV",
+  "source": {
+    "place": {
+      "pl": "Krakowie",
+      "en": "Kraków",
+      "ru": "Кракове"
+    },
+    "actor": "Michał, książę Zasławski"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "tego wezwie"
+  },
+  "date": {
+    "text": "1 marca 1386",
+    "iso": "1386-03-01",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -162,6 +322,46 @@ We Michael, by God's grace duke of Zaslaw, make known to all to whom it is exped
 
 ## XXV
 
+```mailmeta
+{
+  "entry_id": "XXV",
+  "source": {
+    "place": {
+      "pl": "Krakowie",
+      "en": "Kraków",
+      "ru": "Кракове"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "Litwy"
+  },
+  "date": {
+    "text": "12 marca 1386",
+    "iso": "1386-03-12",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXV. W Krakowie 12 marca 1386.**
@@ -202,6 +402,46 @@ We, Bodzanta by God's grace Archbishop of the holy church of Gniezno, Johannes o
 
 ## XXVI
 
+```mailmeta
+{
+  "entry_id": "XXVI",
+  "source": {
+    "place": {
+      "pl": "Krakowie",
+      "en": "Kraków",
+      "ru": "Кракове"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "13 marca 1386",
+    "iso": "1386-03-13",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XXVI. W Krakowie 13 marca 1386.**
@@ -229,6 +469,46 @@ Władysław Jagiello sends his brother Skirgaila to Lithuania with the consent o
 ---
 
 ## XXVII
+
+```mailmeta
+{
+  "entry_id": "XXVII",
+  "source": {
+    "place": {
+      "pl": "Wielicze",
+      "en": "Wieliczka",
+      "ru": "Величке"
+    },
+    "actor": "Witołd, książę Litewski i pan na Grodnie"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "13 marca 1386",
+    "iso": "1386-03-13",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

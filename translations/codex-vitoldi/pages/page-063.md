@@ -6,6 +6,46 @@
 
 ## V
 
+```mailmeta
+{
+  "entry_id": "V",
+  "source": {
+    "place": {
+      "pl": "wyspie Dubisie",
+      "en": "the island of Dubisa",
+      "ru": "острове Дубиса"
+    },
+    "actor": "Jagiełło wielki król Litwy z bratem Skirgiełłą"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1 listopada 1382",
+    "iso": "1382-11-01",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **V. Na wyspie Dubisie 1 listopada 1382.**
@@ -33,6 +73,46 @@ Jagiello, great king of Lithuania, and his brother Skirgaila assure the Teutonic
 ---
 
 ## VI
+
+```mailmeta
+{
+  "entry_id": "VI",
+  "source": {
+    "place": {
+      "pl": "wyspie Dubisie",
+      "en": "the island of Dubisa",
+      "ru": "острове Дубиса"
+    },
+    "actor": "Jagiełło wielki król Litwy z bratem Skirgiełłą"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1 listopada 1382",
+    "iso": "1382-11-01",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -62,6 +142,46 @@ Jagiello, great king of Lithuania, and his brother Skirgaila assure the Grand Ma
 
 ## VII
 
+```mailmeta
+{
+  "entry_id": "VII",
+  "source": {
+    "place": {
+      "pl": "Wilnie",
+      "en": "Vilnius",
+      "ru": "Вильне"
+    },
+    "actor": "Jagiełło"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "łaski swej Witołda i Towéwilła książąt przedtem Litewskich"
+  },
+  "date": {
+    "text": "6 stycznia [1383]",
+    "iso": "1383-01-06",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **VII. W Wilnie 6 stycznia [1383].**
@@ -89,6 +209,46 @@ Jagiello replies to the Grand Master that he cannot receive into his grace Vytau
 ---
 
 ## VIII
+
+```mailmeta
+{
+  "entry_id": "VIII",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "Konrad Zollner w. mistrz zakonu"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1383",
+    "iso": null,
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "low"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -118,6 +278,46 @@ Konrad Zollner, Grand Master of the Order, invites Jagiello to set a date and pl
 
 ## IX
 
+```mailmeta
+{
+  "entry_id": "IX",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "Jagiełło przystając na żądanie mistrza"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1383",
+    "iso": null,
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "low"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **IX. S. L. et D. [kwiecień 1383].**
@@ -145,6 +345,46 @@ Jagiello, acceding to the Master's request, designates the island of Dubisa as t
 ---
 
 ## X
+
+```mailmeta
+{
+  "entry_id": "X",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": "W. mistrz zakonu"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "30 lipca 1383",
+    "iso": "1383-07-30",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -174,6 +414,46 @@ The Grand Master of the Order declares war on Jagiello.
 
 ## XI
 
+```mailmeta
+{
+  "entry_id": "XI",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "15 sierpnia 1383",
+    "iso": "1383-08-15",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XI. S. L. 15 sierpnia 1383.**
@@ -202,6 +482,46 @@ An official memorandum of the Order in which the Master and its elders [in 1387]
 
 ## XII
 
+```mailmeta
+{
+  "entry_id": "XII",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": "W. mistrz zakonu Konrad Zollner v. Rotenstein"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "odzyskania ojcowizny"
+  },
+  "date": {
+    "text": "1 stycznia 1384",
+    "iso": "1384-01-01",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XII. W Marienburgu 1 stycznia 1384.**
@@ -229,6 +549,46 @@ Grand Master of the Order Konrad Zöllner von Rotenstein promises Duke Wigand to
 ---
 
 ## XIII
+
+```mailmeta
+{
+  "entry_id": "XIII",
+  "source": {
+    "place": {
+      "pl": "Królewcu",
+      "en": "Konigsberg",
+      "ru": "Кёнигсберге"
+    },
+    "actor": "Wigand ks. Trocki"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "których sam prawa nie posiada"
+  },
+  "date": {
+    "text": "30 stycznia 1384",
+    "iso": "1384-01-30",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 

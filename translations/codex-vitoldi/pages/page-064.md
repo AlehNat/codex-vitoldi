@@ -32,6 +32,46 @@ In memory of these things, that they may remain firm, whole, and unbroken foreve
 
 ## XIV
 
+```mailmeta
+{
+  "entry_id": "XIV",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "28 kwietnia 1384",
+    "iso": "1384-04-28",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XIV. W Marienburgu 28 kwietnia 1384.**
@@ -71,6 +111,46 @@ We, Brother Konrad von Walrot, Grand Marshal of the Order of the Brothers of St.
 ---
 
 ## XV
+
+```mailmeta
+{
+  "entry_id": "XV",
+  "source": {
+    "place": {
+      "pl": "Marienwerderze nad Wilią",
+      "en": "Marienwerder on the Viliya",
+      "ru": "Мариенвердере над Вилией"
+    },
+    "actor": "Konrad Zolner, w. mistrz zakonu"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "odebrania jego ojcowizny"
+  },
+  "date": {
+    "text": "14 czerwca 1384",
+    "iso": "1384-06-14",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -135,4 +215,3 @@ In witness and greater confirmation of which we have ordered our seal appended t
 В подтверждение чего и для большей крепости мы повелели приложить нашу печать к сим грамотам...
 
 *(текст продолжается на следующей отсканированной странице)*
-

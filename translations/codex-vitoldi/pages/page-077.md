@@ -6,6 +6,46 @@
 
 ## XCI
 
+```mailmeta
+{
+  "entry_id": "XCI",
+  "source": {
+    "place": {
+      "pl": "Marienburgu",
+      "en": "Marienburg",
+      "ru": "Мариенбурге"
+    },
+    "actor": "Ks. Władysław Opolczyk"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "27 lipca 1392",
+    "iso": "1392-07-27",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XCI. W Marienburgu 27 lipca 1392.**
@@ -33,6 +73,46 @@ Prince Władysław of Opole promises to send the Order a document in which his w
 ---
 
 ## XCII
+
+```mailmeta
+{
+  "entry_id": "XCII",
+  "source": {
+    "place": {
+      "pl": "Ostrowie",
+      "en": "Ostrów",
+      "ru": "Острове"
+    },
+    "actor": "Anna żona Witołda"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "5 sierpnia 1392",
+    "iso": "1392-08-05",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -80,6 +160,46 @@ Anna, by God's grace duchess of Lithuania, lady of Trakai, Lutsk, etc. We make k
 
 ## XCIII
 
+```mailmeta
+{
+  "entry_id": "XCIII",
+  "source": {
+    "place": {
+      "pl": "Stokach",
+      "en": "Stoki",
+      "ru": "Стоках"
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "restytucyi zajętej przez zakon ziemi Dobrzyńskiej"
+  },
+  "date": {
+    "text": "30 sierpnia [1392]",
+    "iso": "1392-08-30",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "medium"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XCIII. W Stokach 30 sierpnia [1392].**
@@ -107,6 +227,46 @@ Ecclesiastical and secular lords of the kingdom of Poland call upon the Order's 
 ---
 
 ## XCIV
+
+```mailmeta
+{
+  "entry_id": "XCIV",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1392",
+    "iso": null,
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "low"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -136,6 +296,46 @@ The Order's account of the Grand Master's conversation with Prince Władysław o
 
 ## XCV
 
+```mailmeta
+{
+  "entry_id": "XCV",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "Ks. Władysław Opolczyk"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "30 września 1392",
+    "iso": "1392-09-30",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XCV. S. L. 30 września 1392.**
@@ -163,6 +363,46 @@ Prince Władysław of Opole certifies that he has received 5,000 Hungarian gulde
 ---
 
 ## XCVI
+
+```mailmeta
+{
+  "entry_id": "XCVI",
+  "source": {
+    "place": {
+      "pl": "Weisskirchen na Węgrzech",
+      "en": "Weisskirchen, Hungary",
+      "ru": "Вайскирхене, Венгрия"
+    },
+    "actor": "Ks. Władysław Opolczyk"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "3 listopada 1392",
+    "iso": "1392-11-03",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -192,6 +432,46 @@ Prince Władysław of Opole testifies that he has informed the King of Hungary t
 
 ## XCVII
 
+```mailmeta
+{
+  "entry_id": "XCVII",
+  "source": {
+    "place": {
+      "pl": "Bełzie",
+      "en": "Bełz",
+      "ru": "Белзе"
+    },
+    "actor": "Król Polski Jagiełło"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "6 grudnia 1392",
+    "iso": "1392-12-06",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XCVII. W Bełzie 6 grudnia 1392.**
@@ -219,6 +499,46 @@ King Jagiello of Poland declares that he has reconciled Skirgaila with Vytautas.
 ---
 
 ## XCVIII
+
+```mailmeta
+{
+  "entry_id": "XCVIII",
+  "source": {
+    "place": {
+      "pl": "Bełzie (6 grudnia) 1392",
+      "en": "Bełz, (6 December) 1392",
+      "ru": "Белзе, (6 декабря) 1392 г"
+    },
+    "actor": "Witołd ks. Litewski"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1392",
+    "iso": null,
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "low",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "low"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
@@ -248,6 +568,46 @@ Vytautas, duke of Lithuania, declares that he has been reconciled with Skirgaila
 
 ## XCIX
 
+```mailmeta
+{
+  "entry_id": "XCIX",
+  "source": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": null
+  },
+  "date": {
+    "text": "1392",
+    "iso": null,
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "none",
+    "source_actor": "none",
+    "destination_place": "none",
+    "destination_actor": "none",
+    "date": "low"
+  },
+  "notes": {
+    "source_place_unknown": true,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
+
 ### Original (Polish regest)
 
 **XCIX. S. L. [22 grudnia] 1392.**
@@ -275,6 +635,46 @@ The Order's account of renewed negotiations concerning the purchase of Dobrzyń,
 ---
 
 ## C
+
+```mailmeta
+{
+  "entry_id": "C",
+  "source": {
+    "place": {
+      "pl": "Poznaniu",
+      "en": "Poznań",
+      "ru": "Познани"
+    },
+    "actor": "Król Jagiełło"
+  },
+  "destination": {
+    "place": {
+      "pl": null,
+      "en": null,
+      "ru": null
+    },
+    "actor": "6 maja trwać mające"
+  },
+  "date": {
+    "text": "1 kwietnia 1393",
+    "iso": "1393-04-01",
+    "start": null,
+    "end": null
+  },
+  "confidence": {
+    "source_place": "high",
+    "source_actor": "medium",
+    "destination_place": "none",
+    "destination_actor": "low",
+    "date": "high"
+  },
+  "notes": {
+    "source_place_unknown": false,
+    "generated": true,
+    "review_needed": true
+  }
+}
+```
 
 ### Original (Polish regest)
 
