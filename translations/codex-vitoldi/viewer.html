@@ -539,6 +539,13 @@ const PAGES = [
   { scan: 82, file: 'pages/page-082.md', label: 'Scan p. 82 · Book pp. 40–41 · Entries CXVII (cont.)–CXXVII (1395–1396)' },
   { scan: 83, file: 'pages/page-083.md', label: 'Scan p. 83 · Book pp. 42–43 · Entries CXXVIII–CXXXVIII (1396–1397)' },
   { scan: 84, file: 'pages/page-084.md', label: 'Scan p. 84 · Book pp. 44–45 · Entries CXXXIX–CXLVIII (1397)' },
+  { scan: 85, file: 'pages/page-085.md', label: 'Scan p. 85 · Book pp. 46–47 · Entries CXLIX–CLXI (1397)' },
+  { scan: 86, file: 'pages/page-086.md', label: 'Scan p. 86 · Book pp. 48–49 · Entries CLXII–CLXVIII (1397–1398)' },
+  { scan: 87, file: 'pages/page-087.md', label: 'Scan p. 87 · Book pp. 50–51 · Entries CLXIX–CLXXIX (1398)' },
+  { scan: 88, file: 'pages/page-088.md', label: 'Scan p. 88 · Book pp. 52–53 · Entry CLXXIX (cont.) (1398)' },
+  { scan: 89, file: 'pages/page-089.md', label: 'Scan p. 89 · Book pp. 54–55 · Entries CLXXIX (cont.)–CLXXXVIII (1398)' },
+  { scan: 90, file: 'pages/page-090.md', label: 'Scan p. 90 · Book pp. 56–57 · Entries CLXXXIX–CXCV (1398–1399)' },
+  { scan: 91, file: 'pages/page-091.md', label: 'Scan p. 91 · Book pp. 58–59 · Entries CXCVI–CCV (1399)' },
 ];
 
 // ── State ──
@@ -569,6 +576,7 @@ const PAGE_PLACE_COORDS = {
   trokach: { lat: 54.637, lon: 24.934, label: 'Trakai' },
   "nowych trokach": { lat: 54.637, lon: 24.934, label: 'Trakai' },
   kowna: { lat: 54.8985, lon: 23.9036, label: 'Kaunas' },
+  kownie: { lat: 54.8985, lon: 23.9036, label: 'Kaunas' },
   krakowie: { lat: 50.0647, lon: 19.945, label: 'Krakow' },
   pradze: { lat: 50.0755, lon: 14.4378, label: 'Prague' },
   glogowie: { lat: 51.6636, lon: 16.0845, label: 'Glogow' },
@@ -599,6 +607,16 @@ const PAGE_PLACE_COORDS = {
   dynaburgu: { lat: 55.8747, lon: 26.5362, label: 'Dynaburg / Daugavpils' },
   połocku: { lat: 55.4859, lon: 28.7856, label: 'Polotsk' },
   polocku: { lat: 55.4859, lon: 28.7856, label: 'Polotsk' },
+  "sztumie postolin": { lat: 53.92, lon: 19.03, label: 'Sztum / Postolin' },
+  sztumie: { lat: 53.9208, lon: 19.0307, label: 'Sztum' },
+  lidzie: { lat: 53.8872, lon: 25.3028, label: 'Lida' },
+  świecu: { lat: 53.4095, lon: 18.4474, label: 'Swiecie' },
+  swiecu: { lat: 53.4095, lon: 18.4474, label: 'Swiecie' },
+  gdansku: { lat: 54.352, lon: 18.6466, label: 'Gdansk' },
+  "nowej wsi iglau": { lat: 49.3961, lon: 15.5912, label: 'Iglau / Jihlava' },
+  "nowogródku lit": { lat: 53.5954, lon: 25.8253, label: 'Navahrudak / Novogrudok' },
+  "nowogrodku lit": { lat: 53.5954, lon: 25.8253, label: 'Navahrudak / Novogrudok' },
+  grodnie: { lat: 53.6694, lon: 23.8131, label: 'Grodno' },
   opolu: { lat: 50.6751, lon: 17.9213, label: 'Opole' },
   szczecinie: { lat: 53.4285, lon: 14.5528, label: 'Szczecin' },
   niepolomicach: { lat: 50.04, lon: 20.2223, label: 'Niepolomice' },
@@ -615,6 +633,8 @@ const PAGE_PLACE_COORDS = {
   "dolatyczach": { lat: 52.582, lon: 23.461, label: 'Dolatycze (approx)' },
   "krewie": { lat: 54.3145, lon: 26.2884, label: 'Kreva' },
   "wielicze": { lat: 53.0224, lon: 18.6036, label: 'Wielicz (approx)' },
+  czluchowie: { lat: 53.6672, lon: 17.3588, label: 'Czluchow' },
+  barcianach: { lat: 54.2199, lon: 21.3534, label: 'Barciany / Barthen' },
 };
 
 function initPageFromUrl() {
