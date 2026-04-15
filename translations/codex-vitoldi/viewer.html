@@ -546,6 +546,25 @@ const PAGES = [
   { scan: 89, file: 'pages/page-089.md', label: 'Scan p. 89 · Book pp. 54–55 · Entries CLXXIX (cont.)–CLXXXVIII (1398)' },
   { scan: 90, file: 'pages/page-090.md', label: 'Scan p. 90 · Book pp. 56–57 · Entries CLXXXIX–CXCV (1398–1399)' },
   { scan: 91, file: 'pages/page-091.md', label: 'Scan p. 91 · Book pp. 58–59 · Entries CXCVI–CCV (1399)' },
+  { scan: 92, file: 'pages/page-092.md', label: 'Scan p. 92 · Book pp. 60–61 · Entries CCV (cont.)–CCIX (1399)' },
+  { scan: 93, file: 'pages/page-093.md', label: 'Scan p. 93 · Book pp. 62–63 · Entries CCIX (cont.)–CCXII (1400)' },
+  { scan: 94, file: 'pages/page-094.md', label: 'Scan p. 94 · Book pp. 64–65 · Entries CCXII (cont.)–CCXV (1400)' },
+  { scan: 95, file: 'pages/page-095.md', label: 'Scan p. 95 · Book pp. 66–67 · Entries CCXV (cont.)–CCXXII (1400)' },
+  { scan: 96, file: 'pages/page-096.md', label: 'Scan p. 96 · Book pp. 68–69 · Entries CCXXIII–CCXXVI (1400)' },
+  { scan: 97, file: 'pages/page-097.md', label: 'Scan p. 97 · Book pp. 70–71 · Entries CCXXVI (cont.)–CCXXXIII (beg.) (1400–1401)' },
+  { scan: 98, file: 'pages/page-098.md', label: 'Scan p. 98 · Book pp. 72–73 · Entries CCXXXIII (cont.)–CCXXXIV (beg.) (1401)' },
+  { scan: 99, file: 'pages/page-099.md', label: 'Scan p. 99 · Book pp. 74–75 · Entries CCXXXIV (cont.)–CCXXXVIII (beg.) (1401)' },
+  { scan: 100, file: 'pages/page-100.md', label: 'Scan p. 100 · Book pp. 76–77 · Entries CCXXXVIII (cont.)–CCXLI (beg.) (1401)' },
+  { scan: 101, file: 'pages/page-101.md', label: 'Scan p. 101 · Book pp. 78–79 · Entries CCXLI (cont.) (1401)' },
+  { scan: 102, file: 'pages/page-102.md', label: 'Scan p. 102 · Book pp. 80–81 · Entries CCXLI (concl.)–CCXLVIII (1401–1402)' },
+  { scan: 103, file: 'pages/page-103.md', label: 'Scan p. 103 · Book pp. 82–83 · Entries CCXLIX (beg.) (1402)' },
+  { scan: 104, file: 'pages/page-104.md', label: 'Scan p. 104 · Book pp. 84–85 · Entries CCXLIX (concl.)–CCLIII (beg.) (1402)' },
+  { scan: 105, file: 'pages/page-105.md', label: 'Scan p. 105 · Book pp. 86–87 · Entries CCLIV–CCLVIII (1402)' },
+  { scan: 106, file: 'pages/page-106.md', label: 'Scan p. 106 · Book pp. 88–89 · Entries CCLIX–CCLXI (beg.) (1402)' },
+  { scan: 107, file: 'pages/page-107.md', label: 'Scan p. 107 · Book pp. 90–91 · Entries CCLXI (concl.)–CCLXV (beg.) (1402–1403)' },
+  { scan: 108, file: 'pages/page-108.md', label: 'Scan p. 108 · Book pp. 92–93 · Entries CCLXV (concl.)–CCLXXIII (1403)' },
+  { scan: 109, file: 'pages/page-109.md', label: 'Scan p. 109 · Book pp. 94–95 · Entries CCLXXIV–CCLXXX (beg.) (1403–1404)' },
+  { scan: 110, file: 'pages/page-110.md', label: 'Scan p. 110 · Book pp. 96–97 · Entries CCLXXX (concl.)–CCLXXXVI (1404)' },
 ];
 
 // ── State ──
@@ -570,6 +589,9 @@ const ZOOM_STEP = 0.2;
 let renderEpoch = 0;
 let pageMap = null;
 let pageMapLayer = null;
+let borderLayer = null;
+let borderData = null;
+let borderDataPromise = null;
 
 const PAGE_PLACE_COORDS = {
   wilnie: { lat: 54.6872, lon: 25.2797, label: 'Vilnius' },
@@ -598,6 +620,7 @@ const PAGE_PLACE_COORDS = {
   królewcu: { lat: 54.7104, lon: 20.4522, label: 'Krolewiec / Kaliningrad' },
   krolewcu: { lat: 54.7104, lon: 20.4522, label: 'Krolewiec / Kaliningrad' },
   marienburgu: { lat: 54.0391, lon: 19.0286, label: 'Marienburg / Malbork' },
+  lauenburgu: { lat: 54.5392, lon: 17.7501, label: 'Lauenburg / Lebork' },
   rydze: { lat: 56.9496, lon: 24.1052, label: 'Riga' },
   suczawie: { lat: 47.6514, lon: 26.2556, label: 'Suceava' },
   "lecach lotzen": { lat: 54.0361, lon: 21.7644, label: 'Lec / Lotzen (Gizycko)' },
@@ -617,6 +640,8 @@ const PAGE_PLACE_COORDS = {
   "nowogródku lit": { lat: 53.5954, lon: 25.8253, label: 'Navahrudak / Novogrudok' },
   "nowogrodku lit": { lat: 53.5954, lon: 25.8253, label: 'Navahrudak / Novogrudok' },
   grodnie: { lat: 53.6694, lon: 23.8131, label: 'Grodno' },
+  rzymie: { lat: 41.9028, lon: 12.4964, label: 'Rome' },
+  mereczu: { lat: 54.1626, lon: 24.1842, label: 'Merecz / Merkine' },
   opolu: { lat: 50.6751, lon: 17.9213, label: 'Opole' },
   szczecinie: { lat: 53.4285, lon: 14.5528, label: 'Szczecin' },
   niepolomicach: { lat: 50.04, lon: 20.2223, label: 'Niepolomice' },
@@ -627,6 +652,9 @@ const PAGE_PLACE_COORDS = {
   "perugji": { lat: 43.1107, lon: 12.3908, label: 'Perugia' },
   "bełzie": { lat: 50.3814, lon: 24.0104, label: 'Belz' },
   "belzie": { lat: 50.3814, lon: 24.0104, label: 'Belz' },
+  "raciążu": { lat: 52.8569, lon: 18.8153, label: 'Raciaz / Raciazek' },
+  raciazu: { lat: 52.8569, lon: 18.8153, label: 'Raciaz / Raciazek' },
+  raciaz: { lat: 52.8569, lon: 18.8153, label: 'Raciaz / Raciazek' },
   "kamieńcu brzeskim": { lat: 52.406, lon: 23.813, label: 'Kamieniec' },
   "kamiencu brzeskim": { lat: 52.406, lon: 23.813, label: 'Kamieniec' },
   "dołatyczach": { lat: 52.582, lon: 23.461, label: 'Dolatycze (approx)' },
@@ -672,14 +700,74 @@ function normalizePlaceNameForLookup(value) {
     .trim();
 }
 
+function loadBorderData() {
+  if (borderDataPromise) return borderDataPromise;
+  borderDataPromise = fetch('data/borders.json')
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('borders.json not found')))
+    .then(d => { borderData = d; return d; })
+    .catch(e => { console.warn('Border data unavailable:', e.message); borderData = null; return null; });
+  return borderDataPromise;
+}
+
+function getAvailableBorderYears() {
+  if (!borderData?.years) return [];
+  return Object.keys(borderData.years)
+    .map((year) => Number(year))
+    .filter((year) => Number.isInteger(year))
+    .sort((a, b) => a - b);
+}
+
+function findClosestBorderYear(year) {
+  const years = getAvailableBorderYears();
+  if (!year || !years.length) return null;
+  let best = years[0];
+  for (const by of years) {
+    if (by <= year) best = by;
+    else break;
+  }
+  return best;
+}
+
+function renderBorders(year) {
+  if (!borderLayer) return;
+  borderLayer.clearLayers();
+  if (!borderData || !year) return;
+  const byStr = String(year);
+  const snapshot = borderData.years?.[byStr];
+  if (!snapshot) return;
+
+  snapshot.entities.forEach(ent => {
+    if (!ent.geojson || !ent.geojson.features) return;
+    const fillColor = ent.color || '#888';
+    L.geoJSON(ent.geojson, {
+      pane: 'historicalBordersPane',
+      style: {
+        fillColor,
+        fillOpacity: 0.65,
+        color: fillColor,
+        weight: 1.7,
+        opacity: 0.82,
+      },
+      onEachFeature: (feature, layer) => {
+        layer.bindPopup(`<strong>${ent.label}</strong>`);
+      }
+    }).addTo(borderLayer);
+  });
+}
+
 function ensurePageMap() {
   if (pageMap) return;
   pageMap = L.map('page-map', { zoomControl: false, scrollWheelZoom: true, minZoom: 3, maxZoom: 10 });
   pageMap.setView([53.3, 24.7], 5);
+  pageMap.createPane('historicalBordersPane');
+  pageMap.getPane('historicalBordersPane').style.zIndex = '350';
+  pageMap.createPane('mailPointsPane');
+  pageMap.getPane('mailPointsPane').style.zIndex = '450';
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(pageMap);
+  borderLayer = L.layerGroup().addTo(pageMap);
   pageMapLayer = L.layerGroup().addTo(pageMap);
 }
 
@@ -771,6 +859,7 @@ async function renderPageMap(page, epoch) {
     points.forEach((point) => {
       const color = point.kind === 'source' ? '#8d3d1e' : '#1f5f8b';
       const marker = L.circleMarker([point.lat, point.lon], {
+        pane: 'mailPointsPane',
         radius: point.kind === 'source' ? 7 : 6,
         color: '#f8f0e0',
         weight: 2,
@@ -794,11 +883,28 @@ async function renderPageMap(page, epoch) {
     else if (bounds.length === 1) pageMap.setView(bounds[0], 6);
     else pageMap.setView([53.3, 24.7], 5);
 
+    // ── Determine year from mailmeta dates and render borders ──
+    let pageYear = null;
+    for (const meta of mailmeta) {
+      const iso = meta?.date?.iso;
+      const start = meta?.date?.start;
+      const dateStr = iso || start || meta?.date?.end;
+      if (dateStr) {
+        const y = parseInt(dateStr.substring(0, 4), 10);
+        if (y && (!pageYear || y > pageYear)) pageYear = y;
+      }
+    }
+    const borderYear = findClosestBorderYear(pageYear);
+    const bd = await loadBorderData();
+    if (epoch !== renderEpoch) return;
+    renderBorders(borderYear);
+
+    const borderInfo = borderYear ? ` · Borders: ${borderYear}` : '';
     if (points.length === 0) {
-      statusEl.textContent = 'No geocoded points for this page.';
+      statusEl.textContent = `No geocoded points for this page.${borderInfo}`;
     } else {
       const unresolvedText = unresolved.size ? ` · unresolved: ${[...unresolved].slice(0, 4).join(', ')}${unresolved.size > 4 ? '…' : ''}` : '';
-      statusEl.textContent = `Points: ${points.length} (${mailmeta.length} entries)${unresolvedText}`;
+      statusEl.textContent = `Points: ${points.length} (${mailmeta.length} entries)${borderInfo}${unresolvedText}`;
     }
     window.setTimeout(() => pageMap.invalidateSize(), 30);
   } catch (e) {
@@ -1035,6 +1141,7 @@ document.addEventListener('keydown', e => {
 bindScanInteractions();
 updateZoomUI();
 setLeftMode(leftMode);
+loadBorderData();
 render();
 </script>
 </body>

@@ -106,3 +106,9 @@ python3 translations/codex-vitoldi/download_scans.py --page 68 --source-page-off
 - **Original archive:** Geheimes Staatsarchiv Preussischer Kulturbesitz (GStA PK), Berlin-Dahlem, Ordensbriefarchiv (OBA)
 - **Regesta:** Joachim & Hubatsch, *Regesta historico-diplomatica Ordinis S. Mariae Theutonicorum 1198-1525*, Pars 1, Vol. 1 (Gottingen, 1948)
 - **Vytautas itinerary:** S. Polechow, *Itinerarium wielkiego ksiecia litewskiego Witolda* (Rocznik Lituanistyczny, 2019)
+
+## Publishing
+
+- Run preflight checks: `python3 translations/codex-vitoldi/validate_publish_ready.py`
+- Open local preview at: `http://localhost:8000/translations/codex-vitoldi/`
+- Follow full deployment guide in `translations/codex-vitoldi/PUBLISHING.md`
